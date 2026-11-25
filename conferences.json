@@ -5,6 +5,15 @@
   },
   "items": [
     {
+      "title": "Visco-elastic and visco-plastic strain-rate dependent material models for bioinspired UHMWPE-Kevlar armour structures",
+      "authors": "Ghowtham M., Seshadri, P. K., & Rawat, P.",
+      "venue": "APS Global Physics Summit 2026, abstract MAR-M52.00009, Denver, CO, USA",
+      "year": "2026",
+      "citations": 0,
+      "kind": "talk",
+      "link": "https://meetings-archive.aps.org/smt/2026/mar-m52/9/"
+    },
+    {
       "title": "Predicting Ballistic Limit and Specific Energy Absorption of Bioinspired UHMWPE-Kevlar Armour Structure using Surrogate Modelling",
       "authors": "",
       "venue": "Venue to be confirmed",
@@ -15,159 +24,162 @@
       "needs_review": true
     },
     {
-      "title": "Visco-elastic and Visco-plastic Strain-Rate Dependent Material Models for Bioinspired UHMWPE-Kevlar armour structures.",
-      "authors": "",
-      "venue": "APS Global Physics Summit 2026, 2026",
-      "year": "2026",
-      "citations": 0,
-      "kind": "talk",
-      "link": "",
-      "needs_review": true
-    },
-    {
-      "title": "SCIMITAR3D-V2. 0: A versatile high-order accurate sharp-interface framework for compressible multi-material reactive simulations of heterogeneous energetic materials",
-      "authors": "",
-      "venue": "24th Biennial Conference of the APS Topical Group on Compression of …, 2025",
+      "title": "SCIMITAR3D-V2.0: A versatile high-order accurate sharp-interface framework for compressible multi-material reactive simulations of heterogeneous energetic materials",
+      "authors": "Roy, S., Seshadri, P. K., Fang, I., Fuhrmeister, J., & Udaykumar, H. S.",
+      "venue": "24th Biennial Conference of the APS Topical Group on Shock Compression of Condensed Matter (SCCM 2025), abstract T01.00005, Washington, DC, USA",
       "year": "2025",
       "citations": 0,
-      "kind": "paper",
-      "link": "",
-      "needs_review": true
+      "kind": "talk",
+      "link": "https://meetings-archive.aps.org/sccm/2025/t01/5"
     },
     {
       "title": "Direct numerical simulation of shock-to-detonation transition (SDT) in energetic materials using microstructure images",
-      "authors": "",
-      "venue": "24th Biennial Conference of the APS Topical Group on Compression of …, 2025",
+      "authors": "Nguyen, Y. T., Seshadri, P. K., Roy, S., & Udaykumar, H. S.",
+      "venue": "24th Biennial Conference of the APS Topical Group on Shock Compression of Condensed Matter (SCCM 2025), abstract V03.00001, Washington, DC, USA",
       "year": "2025",
       "citations": 0,
-      "kind": "paper",
-      "link": "",
-      "needs_review": true
+      "kind": "talk",
+      "link": "https://meetings-archive.aps.org/sccm/2025/v03/1"
     },
     {
-      "title": "High-fidelity Numerical Simulations of High-speed Droplet Impact on Deformable Solids",
-      "authors": "",
-      "venue": "24th Biennial Conference of the APS Topical Group on Compression of …, 2025",
+      "title": "High-fidelity numerical simulations of high-speed droplet impact on deformable solids",
+      "authors": "Verma, M., Seshadri, P. K., Okafor, C. O., & Udaykumar, H. S.",
+      "venue": "24th Biennial Conference of the APS Topical Group on Shock Compression of Condensed Matter (SCCM 2025), abstract H04.00003, Washington, DC, USA",
       "year": "2025",
       "citations": 0,
-      "kind": "paper",
-      "link": "",
-      "needs_review": true
+      "kind": "talk",
+      "link": "https://meetings-archive.aps.org/sccm/2025/h04/3"
     },
     {
-      "title": "Physics-Aware Convolutional Neural Networks for Modelling Energetic Material in the Weak Shock Regime",
-      "authors": "",
-      "venue": "24th Biennial Conference of the APS Topical Group on Compression of …, 2025",
+      "title": "Physics-aware convolutional neural networks for modelling energetic material in the weak shock regime",
+      "authors": "Cheng, X., Nguyen, Y. T., Choi, J., Seshadri, P. K., Verma, M., Udaykumar, H. S., & Baek, S.",
+      "venue": "24th Biennial Conference of the APS Topical Group on Shock Compression of Condensed Matter (SCCM 2025), abstract C07.00003, Washington, DC, USA",
       "year": "2025",
       "citations": 0,
-      "kind": "paper",
-      "link": "",
-      "needs_review": true
+      "kind": "talk",
+      "link": "https://meetings-archive.aps.org/sccm/2025/c07/3"
     },
     {
       "title": "PARCv2: Physics-aware recurrent convolutional neural networks for spatiotemporal dynamics modeling",
-      "authors": "",
-      "venue": "Proceedings of the 41st International Conference on Machine Learning, 37649 …, 2024",
+      "authors": "Nguyen, P. C. H., Cheng, X., Azarfar, S., Seshadri, P. K., Nguyen, Y. T., Kim, M., Choi, S., Udaykumar, H. S., & Baek, S.",
+      "venue": "Proceedings of the 41st International Conference on Machine Learning (ICML 2024), PMLR 235, Vienna, Austria",
       "year": "2024",
       "citations": 25,
       "kind": "paper",
-      "link": "",
-      "needs_review": true
+      "link": "https://arxiv.org/abs/2402.12503"
     },
     {
       "title": "High-order methods for simulations of shocked reactive energetic materials at all scales",
-      "authors": "",
-      "venue": "APS March Meeting Abstracts 2024, A20. 010, 2024",
+      "authors": "Seshadri, P. K., Okafor, C. O., & Udaykumar, H. S.",
+      "venue": "APS March Meeting 2024, abstract A20.00010, Minneapolis, MN, USA",
       "year": "2024",
       "citations": 3,
-      "kind": "paper",
-      "link": "",
-      "needs_review": true
+      "kind": "talk",
+      "link": "https://meetings-archive.aps.org/mar/2024/a20/10"
     },
     {
-      "title": "High fidelity mesoscale simulations of shock initiation through flyer impact on HMX crystal-binder aggregates",
-      "authors": "",
-      "venue": "APS March Meeting Abstracts 2024, A20. 009, 2024",
+      "title": "High fidelity mesoscale simulations of shock initiation through flyer impact on HMX crystal–binder aggregates",
+      "authors": "Roy, S., Seshadri, P. K., Okafor, C. O., & Udaykumar, H. S.",
+      "venue": "APS March Meeting 2024, abstract A20.00009, Minneapolis, MN, USA",
       "year": "2024",
       "citations": 2,
-      "kind": "paper",
-      "link": "",
-      "needs_review": true
+      "kind": "talk",
+      "link": ""
     },
     {
-      "title": "Transfer-Learning for Rapid Predictions of CHNO Energetic Material Sensitivity",
-      "authors": "",
-      "venue": "APS March Meeting Abstracts 2024, A20. 006, 2024",
+      "title": "Transfer-learning for rapid predictions of CHNO energetic material sensitivity",
+      "authors": "Saha, R., Seshadri, P. K., Wang, C., & Udaykumar, H. S.",
+      "venue": "APS March Meeting 2024, abstract A20.00006, Minneapolis, MN, USA",
       "year": "2024",
       "citations": 0,
       "kind": "talk",
-      "link": "",
-      "needs_review": true
+      "link": ""
     },
     {
       "title": "Interface-resolved reactive simulations of initiation through flyer impact on HMX crystal–binder aggregates",
-      "authors": "",
-      "venue": "Bulletin of the American Physical Society 68, 2023",
+      "authors": "Roy, S., Seshadri, P. K., & Udaykumar, H. S.",
+      "venue": "23rd Biennial Conference of the APS Topical Group on Shock Compression of Condensed Matter (SCCM 2023), abstract C04.00005, Chicago, IL, USA",
       "year": "2023",
       "citations": 0,
       "kind": "talk",
-      "link": "",
-      "needs_review": true
+      "link": "https://meetings-archive.aps.org/sccm/2023/c04/5"
     },
     {
-      "title": "Modeling Multi-dimensional Shock-to-Detonation Transition of Pressed HMX Using a Meso-informed Ignition and Growth Model",
-      "authors": "",
-      "venue": "APS Shock Compression of Condensed Matter Meeting Abstracts, 1J. 004, 2022",
+      "title": "Modeling multi-dimensional shock-to-detonation transition of pressed HMX using a meso-informed ignition and growth model",
+      "authors": "Seshadri, P. K.",
+      "venue": "22nd Biennial Conference of the APS Topical Group on Shock Compression of Condensed Matter (SCCM 2022), abstract 1J.00004, Anaheim, CA, USA",
       "year": "2022",
       "citations": 0,
       "kind": "talk",
-      "link": "",
-      "needs_review": true
+      "link": "https://meetings-archive.aps.org/sccm/2022/1j/4"
     },
     {
       "title": "Structure-property-performance linkages for heterogeneous energetic materials using deep-learning generated synthetic microstructures",
-      "authors": "",
-      "venue": "APS March Meeting Abstracts 2021, C23. 010, 2021",
+      "authors": "Seshadri, P. K., Nguyen, Y. T., Roy, S., Sen, O., & Udaykumar, H. S.",
+      "venue": "APS March Meeting 2021, abstract C23.00010, Virtual",
       "year": "2021",
       "citations": 1,
-      "kind": "paper",
-      "link": "",
-      "needs_review": true
+      "kind": "talk",
+      "link": ""
     },
     {
       "title": "Evaluation of the importance of void shapes in predictive meso-informed ignition and growth surrogate models for heterogeneous energetic materials",
-      "authors": "",
-      "venue": "APS March Meeting Abstracts 2021, C23. 011, 2021",
+      "authors": "Nguyen, Y. T., Seshadri, P. K., Sen, O., Hardin, D. B., & Udaykumar, H. S.",
+      "venue": "APS March Meeting 2021, abstract C23.00011, Virtual",
       "year": "2021",
       "citations": 0,
       "kind": "talk",
-      "link": "",
-      "needs_review": true
+      "link": ""
+    },
+    {
+      "title": "Simulation of flow past an oscillating airfoil using sharp interface immersed boundary approach",
+      "authors": "Seshadri, P. K. & De, A.",
+      "venue": "Proceedings of the 7th International and 45th National Conference on Fluid Mechanics and Fluid Power (FMFP 2018), IIT Bombay, Mumbai, India",
+      "year": "2018",
+      "citations": 0,
+      "kind": "paper",
+      "link": ""
+    },
+    {
+      "title": "Comparative study of pressure reconstruction schemes in sharp-interface immersed boundary method",
+      "authors": "Seshadri, P. K. & De, A.",
+      "venue": "Proceedings of the 1st International Conference on Mechanical Engineering (INCOM 2018)",
+      "year": "2018",
+      "citations": 0,
+      "kind": "paper",
+      "link": ""
     },
     {
       "title": "Assessment of pressure reconstruction schemes in sharp interface immersed boundary method",
-      "authors": "",
-      "venue": "AIP Conference Proceedings 1978 (1), 030002, 2018",
+      "authors": "Seshadri, P. K. & De, A.",
+      "venue": "International Conference of Numerical Analysis and Applied Mathematics (ICNAAM 2017), AIP Conf. Proc. 1978, 030002, Thessaloniki, Greece",
       "year": "2018",
       "citations": 6,
       "kind": "paper",
-      "link": "",
-      "needs_review": true
+      "link": "https://doi.org/10.1063/1.5043652"
     },
     {
-      "title": "Determination of Flow Field Due to Clap and Fling Motion of a Rigid Flapping Wing Using LBM Simulation",
-      "authors": "",
-      "venue": "Proceedings of International Conference on Intelligent Unmanned Systems 9, 2013",
+      "title": "Determination of flow field due to clap and fling motion of a rigid flapping wing using LBM simulation",
+      "authors": "Seshadri, P. K., De, A., & Das, D.",
+      "venue": "9th International Conference on Intelligent Unmanned Systems (ICIUS 2013), Jaipur, India",
       "year": "2013",
       "citations": 0,
       "kind": "paper",
-      "link": "",
-      "needs_review": true
+      "link": ""
     },
     {
       "title": "Analysis of unsteady aerodynamics on dragonfly using computational fluid dynamics and the effect of flapping trajectories on it",
-      "authors": "",
-      "venue": "Proc. 11th Asian International Conference on Fluid Machinery, 2011",
+      "authors": "Ramanathan, S. A., Prabhu, S., Seshadri, P. K., Tamizhvendhan, B., & Ahmed, A.",
+      "venue": "Proceedings of the 11th Asian International Conference on Fluid Machinery (AICFM 2011), IIT Madras, Chennai, India",
+      "year": "2011",
+      "citations": 0,
+      "kind": "paper",
+      "link": ""
+    },
+    {
+      "title": "Analysis of unsteady aerodynamics on dragonfly using CFD",
+      "authors": "Ramanathan, S. A., Prabhu, S., Seshadri, P. K., Tamizhvendhan, B., & Ahmed, A.",
+      "venue": "11th Asian Symposium on Visualization (ASV 2011)",
       "year": "2011",
       "citations": 0,
       "kind": "paper",

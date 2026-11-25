@@ -1,0 +1,67 @@
+{
+  "ribbon": {
+    "title": "Invited Talks"
+  },
+  "items": [
+    {
+      "title": "Physics-aware deep learning models for partial differential equations: A scientific machine learning approach in engineering materials",
+      "venue": "Faculty Development Programme on AI-Driven Smart Systems for Industry 4.0 and Beyond, Centre of Excellence in Artificial Intelligence, Netaji Subhas University of Technology (NSUT), Delhi, and Electronics and ICT Academy, PDPM IIITDM Jabalpur (online)",
+      "date": "28 October 2026",
+      "year": "2026"
+    },
+    {
+      "title": "Adaptive multiphysics at scale: Sharp interfaces, adaptive meshes and GPUs",
+      "venue": "NSM 2.0 Workshop on Software Framework (AMReX) and Computational Maths for Scalability of Applications, C-DAC, Pune, India",
+      "date": "7 September 2026",
+      "year": "2026"
+    },
+    {
+      "title": "Towards predictive modeling and controlled energy release in energetic materials",
+      "venue": "Guest lecture, Tezpur University, Assam, India",
+      "date": "March 2026",
+      "year": "2026"
+    },
+    {
+      "title": "AMReX and embedded boundary methods",
+      "venue": "C-DAC Workshop, India",
+      "date": "23 February 2026",
+      "year": "2026"
+    },
+    {
+      "title": "Stop throwing the rocket away: Reusable launch vehicle technologies – design, performance and future prospects",
+      "venue": "SRM Institute of Science and Technology, Chennai, India",
+      "date": "16 February 2026",
+      "year": "2026"
+    },
+    {
+      "title": "Multiscale modeling of shock initiation in energetic materials",
+      "venue": "Seminar, Indian Institute of Space Science and Technology (IIST), Thiruvananthapuram, India",
+      "date": "5 February 2026",
+      "year": "2026"
+    },
+    {
+      "title": "Towards a materials-by-design framework for architected energetic materials",
+      "venue": "Short Term Course on Modeling of Next Generation High Explosives (NeXT-2026), HEMRL–DRDO, Pune, India",
+      "date": "8 January 2026",
+      "year": "2026"
+    },
+    {
+      "title": "Finite element methods for composite materials: State of the art in multi-scale image-based simulations",
+      "venue": "Workshop on Polymer Composites: Design and Development (WPCD 2025), ISAMPE, IIT Madras, Chennai, India",
+      "date": "December 2025",
+      "year": "2025"
+    },
+    {
+      "title": "Immersed boundary approach framework for low Reynolds number flyers",
+      "venue": "Faculty Development Programme, Shri Mata Vaishno Devi University, Katra, India",
+      "date": "2 December 2025",
+      "year": "2025"
+    },
+    {
+      "title": "Towards smarter energetic materials: A computational journey into controlled energy release",
+      "venue": "Guest lecture, Department of Aerospace Engineering, Bharath Institute of Higher Education and Research, Chennai, India",
+      "date": "September 2025",
+      "year": "2025"
+    }
+  ]
+}

@@ -170,8 +170,9 @@
       <div class="toolbar"><div class="toolbar-in">
         <div class="tabs" id="tabs">
           <button class="tab active" data-tab="journal">Journal Articles &amp; Preprints <span class="cnt" id="cnt-j"></span></button>
-          <button class="tab" data-tab="conf">Conferences &amp; Talks <span class="cnt" id="cnt-c"></span></button>
-          <button class="tab" data-tab="books">Books <span class="cnt" id="cnt-b"></span></button>
+          <button class="tab" data-tab="conf">Conferences <span class="cnt" id="cnt-c"></span></button>
+          <button class="tab" data-tab="books">Books &amp; Chapters <span class="cnt" id="cnt-b"></span></button>
+          <button class="tab" data-tab="talks">Invited Talks <span class="cnt" id="cnt-t"></span></button>
         </div>
         <div class="spacer"></div>
         <label class="search">
@@ -189,6 +190,7 @@
         <div class="jgrid" id="jgrid"></div>
         <div class="clist hidden" id="clist"></div>
         <div class="clist hidden" id="blist"></div>
+        <div class="clist hidden" id="tlist"></div>
       </div>
     </main>
 
@@ -227,10 +229,11 @@
                pdf:'<svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/></svg>',
                link:'<svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 007 0l2-2a5 5 0 00-7-7l-1 1"/><path d="M14 11a5 5 0 00-7 0l-2 2a5 5 0 007 7l1-1"/></svg>'};
 
-      let DATA={journals:[],conf:[],books:[]}, tab="journal", q="", sort="year";
+      let DATA={journals:[],conf:[],books:[],talks:[]}, tab="journal", q="", sort="year";
 
       function j_search(c){return [c["card-heading"],c["author-name"],c["publication-title"]].concat(c.tags||[]).join(" ").toLowerCase();}
       function c_search(i){return [i.title,i.authors,i.venue].join(" ").toLowerCase();}
+      function t_search(i){return [i.title,i.venue,i.date].join(" ").toLowerCase();}
       function b_search(i){return [i.title,i.authors,i.journal].join(" ").toLowerCase();}
       const match=s=>!q||s.includes(q.toLowerCase());
       function sortJ(a,b){return sort==="cites"?(num(b.citation)-num(a.citation)):(String(b.year).localeCompare(String(a.year))||num(b.citation)-num(a.citation));}
@@ -272,6 +275,7 @@
             <div class="yr">${esc(i.year)}</div>
             <div>
               <div class="ctitle">${esc(i.title)}</div>
+              ${i.authors?`<div class="cauth">${esc(i.authors)}</div>`:""}
               <div class="cvenue">${esc(i.venue)} ${talk?'· <span class="badge conf" style="font-size:.6rem;padding:2px 7px">Talk</span>':''} ${link}</div>
             </div>
             <div class="cites${cites?'':' zero'}">${cites} cite${cites===1?'':'s'}</div>
@@ -293,17 +297,29 @@
           </div>`;
         }).join("");
       }
+      /* invited talks (talks.json): title, venue, date */
+      function renderTalks(){
+        const items=DATA.talks.filter(i=>match(t_search(i)));
+        $("#tlist").innerHTML=items.map(i=>`<div class="crow">
+            <div class="yr">${esc(i.year)}</div>
+            <div>
+              <div class="ctitle">${esc(i.title)}</div>
+              <div class="cvenue">${esc(i.venue)}${i.date?` · ${esc(i.date)}`:""}</div>
+            </div>
+          </div>`).join("");
+      }
       const TABS={
         journal:{el:"#jgrid",draw:renderJournals,n:()=>DATA.journals.map(p=>p.card).filter(c=>match(j_search(c))).length,label:"journal articles & preprints"},
-        conf:{el:"#clist",draw:renderConf,n:()=>DATA.conf.filter(i=>match(c_search(i))).length,label:"conference papers & talks"},
-        books:{el:"#blist",draw:renderBooks,n:()=>DATA.books.filter(i=>match(b_search(i))).length,label:"book chapters"}
+        conf:{el:"#clist",draw:renderConf,n:()=>DATA.conf.filter(i=>match(c_search(i))).length,label:"conference papers & abstracts"},
+        books:{el:"#blist",draw:renderBooks,n:()=>DATA.books.filter(i=>match(b_search(i))).length,label:"book chapters"},
+        talks:{el:"#tlist",draw:renderTalks,n:()=>DATA.talks.filter(i=>match(t_search(i))).length,label:"invited talks"}
       };
       function render(){
         Object.keys(TABS).forEach(k=>$(TABS[k].el).classList.toggle("hidden",k!==tab));
         const T=TABS[tab]; T.draw();
         const n=T.n();
         $("#count-note").textContent=`${n} ${n===1?T.label.replace(/s( &|$)/g,"$1"):T.label}${q?` matching “${q}”`:''}`;
-        $("#sort").style.visibility=tab==="books"?"hidden":"";
+        $("#sort").style.visibility=(tab==="books"||tab==="talks")?"hidden":"";
       }
       function setTab(t){tab=t;document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===t));render();}
       document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
@@ -314,8 +330,11 @@
         fetch("journals.json").then(r=>r.json()),
         fetch("conferences.json").then(r=>r.json()).catch(()=>({items:[]})),
         fetch("scholar.json").then(r=>r.json()).catch(()=>({})),
-        fetch("books.json").then(r=>r.json()).catch(()=>({}))
-      ]).then(([jr,cf,sc,bk])=>{
+        fetch("books.json").then(r=>r.json()).catch(()=>({})),
+        fetch("talks.json").then(r=>r.json()).catch(()=>({items:[]}))
+      ]).then(([jr,cf,sc,bk,tk])=>{
+        DATA.talks=tk.items||[];
+        $("#cnt-t").textContent="("+DATA.talks.length+")";
         DATA.books=bk["Book Chapters"]||[];
         $("#cnt-b").textContent="("+DATA.books.length+")";
         DATA.journals=jr.publications||[];
