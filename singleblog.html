@@ -7,129 +7,52 @@
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
-
     gtag('config', 'G-VGCK9VFN9Y');
-    </script>        
+    </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Blog & News</title>
-    <link
-      rel="icon"
-      type="image/x-icon"
-      href="images/iit madras without bg.png"
-    />
+    <title>News | CMRG</title>
+    <link rel="icon" type="image/png" href="images/brand/CMRG-Icon.png" />
     <link rel="stylesheet" href="style.css" />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
-    />
     <style>
-      body {
-        margin: 0;
-        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-        background: #f7f7f7;
-        color: #333;
+      :root{
+        --primary-2:#012a5e; --gold:#facc15; --ink:#0f1729; --muted:#5a6b83;
+        --line:#e6ebf2; --bg:#fff; --bg-soft:#f6f8fb; --pmaxw:1140px;
       }
+      .art{background:var(--bg);color:var(--ink);}
+      .art a{text-decoration:none;}
+      .pwrap{max-width:var(--pmaxw);margin:0 auto;padding:0 24px;}
+      .narrow{max-width:780px;margin:0 auto;padding:0 24px;}
+      .phero{background:radial-gradient(1000px 520px at 84% -30%,rgba(0,72,165,.5),transparent 60%),linear-gradient(155deg,#011229,var(--primary) 46%,var(--primary-2));color:#fff;padding:clamp(36px,6vw,60px) 0 clamp(32px,5vw,48px);}
+      .crumb{display:inline-flex;align-items:center;gap:8px;font-size:.82rem;font-weight:600;color:#c4d1e6;margin-bottom:18px;}
+      .crumb:hover{color:var(--gold);}
+      .crumb svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;}
+      .meta{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:14px;}
+      .tag{font-size:.66rem;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--primary);background:var(--gold);padding:4px 10px;border-radius:999px;}
+      .date{font-size:.8rem;font-weight:600;letter-spacing:.6px;color:#c4d1e6;}
+      .phero h1{margin:0;font-family:"League Spartan","Segoe UI",sans-serif;font-weight:300;font-size:clamp(1.8rem,3.8vw,2.6rem);line-height:1.18;color:#fff;}
+      .phero .lede{margin:14px 0 0;color:#c4d1e6;font-size:1.05rem;line-height:1.6;}
+      .body{padding:clamp(32px,5vw,52px) 0 clamp(48px,7vw,80px);}
+      .figure{margin:0 0 32px;border-radius:14px;overflow:hidden;background:var(--bg-soft);border:1px solid var(--line);position:relative;}
+      .figure img{width:100%;max-height:440px;object-fit:cover;display:block;}
+      .figure.contain{background:#000;} .figure.contain img{object-fit:contain;}
+      .slides{display:flex;transition:transform .6s ease;}
+      .slides img{min-width:100%;}
+      .sbtn{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;border:none;border-radius:50%;background:rgba(1,18,41,.6);color:#fff;font-size:1rem;cursor:pointer;}
+      .sbtn:hover{background:rgba(1,18,41,.85);} .sbtn.prev{left:12px;} .sbtn.next{right:12px;}
+      .sec{margin:0 0 26px;}
+      .sec h2{margin:0 0 10px;font-size:1.3rem;font-weight:600;letter-spacing:-.2px;color:var(--ink);}
+      .sec p{margin:0;font-size:1.04rem;line-height:1.75;color:#2b3442;}
+      .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px;padding-top:26px;border-top:1px solid var(--line);}
+      .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:10px;font-weight:600;font-size:.93rem;border:1px solid var(--line);color:var(--primary-2);background:#fff;transition:border-color .2s,transform .2s;}
+      .btn:hover{border-color:var(--gold);transform:translateY(-2px);}
+      .btn.primary{background:var(--gold);border-color:var(--gold);color:var(--primary);}
+      .btn svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;}
+      .missing{padding:60px 0;color:var(--muted);}
+      @media (prefers-reduced-motion: reduce){.slides,.btn{transition:none;}}
 
-      .container {
-        max-width: 900px;
-        margin: 40px auto;
-        padding: 20px;
-        background: white;
-        border-radius: 8px;
-        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-      }
-
-      .blog-image {
-        width: 100%;
-        max-height: 400px;
-        object-fit: cover;
-        border-radius: 8px;
-        margin-bottom: 20px;
-      }
-
-      .blog-title {
-        font-size: 2rem;
-        margin-bottom: 20px;
-        color: #222;
-      }
-
-      .blog-section {
-        margin-bottom: 30px;
-      }
-
-      .blog-section h3 {
-        font-size: 1.3rem;
-        margin-bottom: 10px;
-        color: #444;
-      }
-
-      .blog-section p {
-        line-height: 1.7;
-        font-size: 1rem;
-      }
-
-      /* for carousal start */
-
-     .carousel {
-  position: relative;
-  /* max-width: 600px; */
-  overflow: hidden;
-  border-radius: 10px;
-}
-
-.carousel-inner {
-  display: flex;
-  transition: transform 0.6s ease-in-out;
-  width: 100%;
-}
-
-.carousel-item {
-  min-width: 100%;
-  box-sizing: border-box;
-}
-
-.carousel-item img {
-  width: 100%;
-  border-radius: 10px;
-  display: block;
-}
-
-.prev, .next {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  background: rgba(0,0,0,0.5);
-  color: #fff;
-  border: none;
-  padding: 10px;
-  cursor: pointer;
-  border-radius: 50%;
-}
-
-.prev { left: 10px; }
-.next { right: 10px; }
-
-.prev:hover, .next:hover {
-  background: rgba(0,0,0,0.7);
-}
-
-
-      /* for carousal end  */
-
-      @media screen and (max-width: 600px) {
-        .container {
-          margin: 20px;
-          padding: 15px;
-        }
-        .blog-title {
-          font-size: 1.5rem;
-        }
-        .blog-section h3 {
-          font-size: 1.1rem;
-        }
-      }
     </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   </head>
   <body>
     <!--Complete Header Starts-->
@@ -153,7 +76,7 @@
             <a>Research</a>
             <div class="dropdown-content">
               <a href="ongoing.html">Ongoing</a>
-              <a href="funded.html">Funded</a>
+              <a href="funded.html">Sponsored</a>
             </div>
           </li>
           <li class="dropdown">
@@ -164,9 +87,8 @@
               <a href="journals.html?tab=books">Books</a>
             </div>
           </li>
-          <li><a href="courses.html">Teaching</a></li>
-          <li><a href="code.html">Code</a></li>
-
+        <li><a href="courses.html">Courses</a></li>
+        <!-- <li><a href="code.html">Code</a></li> -->
           <li><a href="openings.html">Positions</a><span class="nav-badge">NEW</span></li>
           <li><a href="contact.html">Contact</a></li>
         </ul>
@@ -181,15 +103,15 @@
     <nav class="sidebar" id="sidebar">
       <div class="close-icon" onclick="toggleSidebar()">×</div>
       <ul>
-        <li><a href="index.html" class="active">Home</a></li>
-        <li><a href="blog.html">News</a></li>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="blog.html" class="active">News</a></li>
         <li><a href="about.html">People</a></li>
         <li><a href="gallery.html">Gallery</a></li>
         <li class="dropdown">
           <div onclick="toggleDropdown(this)">Research ▾</div>
           <ul class="submenu">
             <li><a href="ongoing.html">Ongoing</a></li>
-            <li><a href="funded.html">Funded</a></li>
+            <li><a href="funded.html">Sponsored</a></li>
           </ul>
         </li>
         <li class="dropdown">
@@ -201,24 +123,28 @@
           </ul>
         </li>
         <li><a href="courses.html">Courses</a></li>
-        <li><a href="code.html">Code</a></li>
+        <!-- <li><a href="code.html">Code</a></li> -->
         <li><a href="openings.html">Positions</a></li>
         <li><a href="contact.html">Contact</a></li>
       </ul>
     </nav>
     <!-- Complete Header Ends  -->
-    <div class="container">
-      <div id="blog-content">
-        <!-- Blog content rendered here -->
-      </div>
-    </div>
-    <!-- Complete footer starts  -->
+
+    <main class="art">
+      <section class="phero"><div class="narrow">
+        <a class="crumb" href="blog.html"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>All news</a>
+        <div class="meta" id="a-meta"></div>
+        <h1 id="a-title"></h1>
+        <p class="lede" id="a-lede" hidden></p>
+      </div></section>
+      <section class="body"><div class="narrow" id="a-body"></div></section>
+    </main>
+
+    <!-- footer -->
     <footer class="footer">
       <div class="footer-container">
-        <!-- Column 1: About -->
         <div class="footer-column about">
-          <h3></h3>
-          <p></p>
+          <h3></h3><p></p>
           <div class="social-icons">
             <a href="#" target="_blank" title="Github"><i class="fab fa-github"></i></a>
             <a href="#" target="_blank" title="Mail"><i class="fas fa-envelope"></i></a>
@@ -227,166 +153,79 @@
             <a href="#" target="_blank" title="ResearchGate" class="researchgate-link"><img src="images/rg logo.png" alt="ResearchGate" class="researchgate-icon" /></a>
           </div>
         </div>
-        <!-- Column 2: Links -->
-        <div class="footer-column">
-          <h4>Quick Links</h4>
-          <ul></ul>
-        </div>
-        <!-- Column 3: Contact -->
-        <div class="footer-column">
-          <h4>Contact</h4>
-          <div style="display: flex; justify-content: center">
-            <ul class="contact-info"></ul>
-          </div>
-        </div>
+        <div class="footer-column"><h4>Quick Links</h4><ul></ul></div>
+        <div class="footer-column"><h4>Contact</h4><div style="display:flex;justify-content:center"><ul class="contact-info"></ul></div></div>
       </div>
       <hr />
       <div class="footer-bottom"></div>
     </footer>
-    <!-- Complete footer ends  -->
-    <!-- loading header starts  -->
+
     <script>
-      function toggleSidebar() {
-        const sidebar = document.getElementById("sidebar");
-        sidebar.classList.toggle("show");
+      function toggleSidebar(){document.getElementById("sidebar").classList.toggle("show");}
+      function toggleDropdown(el){el.parentElement.classList.toggle("open");}
+    </script>
+
+
+    <!-- article loader: ?id=N is a blog post (blog.json), ?news=slug is a news item (hero.updates in index.json) -->
+    <script>
+      const $=s=>document.querySelector(s);
+      function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+      const ARROW='<svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+      const q=new URLSearchParams(location.search);
+
+      function render(a){
+        document.title=a.title+" | CMRG";
+        $("#a-meta").innerHTML=(a.tag?`<span class="tag">${esc(a.tag)}</span>`:"")+(a.date?`<span class="date">${esc(a.date)}</span>`:"");
+        $("#a-title").textContent=a.title;
+        if(a.lede){$("#a-lede").textContent=a.lede;$("#a-lede").hidden=false;}
+        const imgs=(Array.isArray(a.image)?a.image:[a.image]).filter(Boolean);
+        let fig="";
+        if(imgs.length>1){
+          fig=`<div class="figure"><div class="slides">${imgs.map(i=>`<img src="${esc(i)}" alt="">`).join("")}</div>
+            <button class="sbtn prev" aria-label="Previous image">&#10094;</button><button class="sbtn next" aria-label="Next image">&#10095;</button></div>`;
+        }else if(imgs.length){fig=`<div class="figure${a.fit==="contain"?" contain":""}"><img src="${esc(imgs[0])}" alt=""></div>`;}
+        // section text is trusted site content and may carry links, so it is inserted as HTML
+        const secs=(a.sections||[]).map(x=>`<div class="sec">${x.heading?`<h2>${esc(x.heading)}</h2>`:""}<p>${x.content}</p></div>`).join("");
+        const acts=(a.actions||[]).length?`<div class="actions">${a.actions.map((b,i)=>{
+          const ext=/^https?:/i.test(b.href);
+          return `<a class="btn${i===0?" primary":""}" href="${esc(b.href)}"${ext?' target="_blank" rel="noopener"':""}>${esc(b.label)} ${ARROW}</a>`;}).join("")}</div>`:"";
+        $("#a-body").innerHTML=fig+secs+acts;
+        if(imgs.length>1)slider(imgs.length);
       }
-      function toggleDropdown(element) {
-        const parentLi = element.parentElement;
-        parentLi.classList.toggle("open");
+
+      function slider(n){
+        const track=$(".slides");let i=0,t;
+        const show=()=>{track.style.transform=`translateX(-${i*100}%)`;};
+        const go=d=>{i=(i+d+n)%n;show();};
+        const auto=()=>{clearInterval(t);if(!matchMedia("(prefers-reduced-motion: reduce)").matches)t=setInterval(()=>go(1),4000);};
+        $(".sbtn.prev").onclick=()=>{go(-1);auto();};
+        $(".sbtn.next").onclick=()=>{go(1);auto();};
+        $(".figure").addEventListener("mouseenter",()=>clearInterval(t));
+        $(".figure").addEventListener("mouseleave",auto);
+        auto();
+      }
+
+      function missing(){
+        $("#a-title").textContent="Not found";
+        $("#a-body").innerHTML='<p class="missing">This page has moved or no longer exists. <a href="blog.html" style="color:var(--primary-2);font-weight:600">See all news</a>.</p>';
+      }
+
+      if(q.has("news")){
+        fetch("index.json").then(r=>r.json()).then(d=>{
+          const u=((d.hero&&d.hero.updates)||[]).find(x=>x.id===q.get("news"));
+          if(!u)return missing();
+          render({tag:u.tag,date:u.date,title:u.title,lede:u.text,image:u.image,fit:u.imageFit,sections:u.body,actions:u.actions});
+        }).catch(missing);
+      }else{
+        fetch("blog.json").then(r=>r.json()).then(d=>{
+          const b=(d.blogs||[]).find(x=>String(x.id)===q.get("id"));
+          if(!b)return missing();
+          render({tag:"Blog",date:b.date,title:b.title,image:b.image,sections:b.sections,actions:b.actions});
+        }).catch(missing);
       }
     </script>
-    <!-- loading header ends  -->
-    <!-- loading singleblog starts -->
-     <script>
-      const params = new URLSearchParams(window.location.search);
-      const blogId = parseInt(params.get("id"));
-      fetch("blog.json")
-        .then((res) => res.json())
-        .then((data) => {
-          const blog = data.blogs.find((item) => item.id === blogId);
-          if (blog) {
-            renderBlog(blog);
-          } else {
-            document.getElementById("blog-content").innerHTML =
-              "<p>Blog not found.</p>";
-          }
-        });
-      /*function renderBlog(blog) {
-        const container = document.getElementById("blog-content");
-        const imageHTML = `<img class="blog-image" src="${blog.image}" alt="${blog.title}" />`;
-        const titleHTML = `<h1 class="blog-title">${blog.title}</h1>`;
-        const sectionsHTML = blog.sections
-          .map(
-            (section) => `
-                <div class="blog-section">
-                  <h3>${section.heading}</h3>
-                  <p>${section.content}</p>
-                </div>`
-          )
-          .join("");
-        container.innerHTML = imageHTML + titleHTML + sectionsHTML;
-      }*/
-        function renderBlog(blog) {
-            const container = document.getElementById("blog-content");
 
-            let imageHTML = "";
-
-            // Multiple images = Carousel
-            if (Array.isArray(blog.image) && blog.image.length > 1) {
-              imageHTML = `
-                <div class="carousel">
-                  <div class="carousel-inner">
-                    ${blog.image
-                      .map(
-                        (img) => `
-                          <div class="carousel-item">
-                            <img class="blog-image" src="${img}" alt="${blog.title}" />
-                          </div>`
-                      )
-                      .join("")}
-                  </div>
-                  <button class="prev">&#10094;</button>
-                  <button class="next">&#10095;</button>
-                </div>
-              `;
-            } else {
-              // Single image
-              const imgSrc = Array.isArray(blog.image) ? blog.image[0] : blog.image;
-              if (imgSrc) {
-                imageHTML = `<img class="blog-image" src="${imgSrc}" alt="${blog.title}" />`;
-              }
-            }
-
-            const titleHTML = `<h1 class="blog-title">${blog.title}</h1>`;
-
-            const sectionsHTML = blog.sections
-              .map(
-                (section) => `
-                  <div class="blog-section">
-                    <h3>${section.heading}</h3>
-                    <p>${section.content}</p>
-                  </div>`
-              )
-              .join("");
-
-            container.innerHTML = imageHTML + titleHTML + sectionsHTML;
-
-            // Initialize carousel if needed
-            if (Array.isArray(blog.image) && blog.image.length > 1) {
-              initCarousel(blog.image.length);
-            }
-          }
-
-          // Sliding carousel
-          function initCarousel(totalSlides) {
-            const inner = document.querySelector(".carousel-inner");
-            const prevBtn = document.querySelector(".prev");
-            const nextBtn = document.querySelector(".next");
-
-            let currentIndex = 0;
-            let interval;
-
-            function showSlide(index) {
-              inner.style.transform = `translateX(-${index * 100}%)`;
-            }
-
-            function startAutoSlide() {
-              interval = setInterval(() => {
-                currentIndex = (currentIndex + 1) % totalSlides;
-                showSlide(currentIndex);
-              }, 2000); // slide every 2s
-            }
-
-            function stopAutoSlide() {
-              clearInterval(interval);
-            }
-
-            prevBtn.addEventListener("click", () => {
-              stopAutoSlide();
-              currentIndex = (currentIndex - 1 + totalSlides) % totalSlides;
-              showSlide(currentIndex);
-              startAutoSlide();
-            });
-
-            nextBtn.addEventListener("click", () => {
-              stopAutoSlide();
-              currentIndex = (currentIndex + 1) % totalSlides;
-              showSlide(currentIndex);
-              startAutoSlide();
-            });
-
-            // Pause on hover
-            const carousel = document.querySelector(".carousel");
-            carousel.addEventListener("mouseenter", stopAutoSlide);
-            carousel.addEventListener("mouseleave", startAutoSlide);
-
-            // Initialize
-            showSlide(currentIndex);
-            startAutoSlide();
-          }     
-    </script>
-    <!-- loading singleblog ends  -->
-    <!-- loading footer starts  -->
+    <!-- footer loader -->
     <script>
       async function loadFooter() {
         try {
@@ -394,66 +233,23 @@
           const data = await res.json();
           const footer = data.footer;
           document.querySelector(".about h3").textContent = footer.about.title;
-          document.querySelector(".about p").innerHTML =
-            footer.about.description;
-          const socialLinks = document.querySelectorAll(".social-icons a");
-          socialLinks[0].href = footer.about.social.github;
-          socialLinks[1].href = footer.about.social.mail;
-          socialLinks[2].href = footer.about.social.linkedin;
-          socialLinks[3].href = footer.about.social.google_scholar;
-          socialLinks[4].href = footer.about.social.research_gate;
-          const quickLinks = document.querySelector(".footer-column ul");
-          quickLinks.innerHTML = "";
-          footer["quick-links"].forEach((link) => {
-            const li = document.createElement("li");
-            li.innerHTML = `<a href="${link.link}">${link.name}</a>`;
-            quickLinks.appendChild(li);
-          });
-          const contact = footer.contact;
-          const contactInfo = document.querySelector(".contact-info");
-          contactInfo.innerHTML = `
-            <li>
-              <table>
-                <tr">
-                  <td><i class="fas fa-map-marker-alt"></i></td>
-                  <td style="padding-left: 10px;">${contact.address}</td>
-                </tr>
-              </table>
-            </li>
-            <li>
-              <table>
-                <tr">
-                  <td><i class="fa-solid fa-city"></i></td>
-                  <td style="padding-left: 10px;">${contact.address1}</td>
-                </tr>
-              </table>
-            </li>
-            <li>
-            <li>
-              <table>
-                <tr>
-                  <td><i class="fas fa-phone-alt"></i></td>
-                  <td style="padding-left: 10px;">${contact.phone}</td>
-                </tr>
-              </table>
-            </li>
-            <li>
-              <table>
-                <tr>
-                  <td><i class="fas fa-envelope"></i></td>
-                  <td style="padding-left: 10px;">${contact.email}</td>
-                </tr>
-              </table>
-            </li>
-        `;
-          document.querySelector(".footer-bottom").textContent =
-            footer["footer-note"];
-        } catch (err) {
-          console.error("Error loading publications data:", err);
-        }
+          document.querySelector(".about p").innerHTML = footer.about.description;
+          const s = document.querySelectorAll(".social-icons a");
+          s[0].href=footer.about.social.github; s[1].href=footer.about.social.mail;
+          s[2].href=footer.about.social.linkedin; s[3].href=footer.about.social.google_scholar;
+          s[4].href=footer.about.social.research_gate;
+          const ql=document.querySelector(".footer-column ul"); ql.innerHTML="";
+          footer["quick-links"].forEach(l=>{const li=document.createElement("li");li.innerHTML=`<a href="${l.link}">${l.name}</a>`;ql.appendChild(li);});
+          const contact=footer.contact;
+          document.querySelector(".contact-info").innerHTML=`
+            <li><table><tr><td><i class="fas fa-map-marker-alt"></i></td><td style="padding-left:10px;">${contact.address}</td></tr></table></li>
+            <li><table><tr><td><i class="fa-solid fa-city"></i></td><td style="padding-left:10px;">${contact.address1}</td></tr></table></li>
+            <li><table><tr><td><i class="fas fa-phone-alt"></i></td><td style="padding-left:10px;">${contact.phone}</td></tr></table></li>
+            <li><table><tr><td><i class="fas fa-envelope"></i></td><td style="padding-left:10px;">${contact.email}</td></tr></table></li>`;
+          document.querySelector(".footer-bottom").textContent = footer["footer-note"];
+        } catch (err) { console.error("Error loading footer data:", err); }
       }
       loadFooter();
     </script>
-    <!-- loading footer ends  -->
   </body>
 </html>

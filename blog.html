@@ -35,16 +35,20 @@
       .block .sub{margin:0 0 28px;color:var(--muted);}
 
       /* current news cards (same items as the home page ticker: hero.updates in index.json) */
-      .ngrid{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));}
-      .ncard{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;display:grid;grid-template-columns:42% 1fr;transition:transform .22s ease,box-shadow .22s ease;}
+      .ngrid{display:grid;gap:24px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));}
+      .ncard{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:transform .22s ease,box-shadow .22s ease;}
       .ncard:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(1,33,73,.12);}
-      .ncard .thumb{background:var(--bg-soft);min-height:190px;}
+      .ncard .thumb{display:block;aspect-ratio:16/9;background:#011229;}
       .ncard .thumb img{width:100%;height:100%;object-fit:cover;display:block;}
-      .ncard .body{padding:22px;display:flex;flex-direction:column;gap:10px;}
-      .tag{align-self:flex-start;font-size:.66rem;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--primary-2);background:rgba(1,42,94,.07);padding:4px 10px;border-radius:999px;}
-      .ncard-title{font-size:1.08rem;font-weight:600;line-height:1.35;letter-spacing:-.2px;}
-      .ncard-text{color:var(--muted);font-size:.93rem;line-height:1.55;}
-      @media(max-width:560px){.ncard{grid-template-columns:1fr;}.ncard .thumb{aspect-ratio:16/9;min-height:0;}}
+      .ncard .thumb.contain img{object-fit:contain;}
+      .ncard .body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:10px;flex:1;}
+      .nmeta{display:flex;flex-wrap:wrap;align-items:center;gap:10px;}
+      .tag{font-size:.66rem;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--primary-2);background:rgba(1,42,94,.07);padding:4px 10px;border-radius:999px;}
+      .ndate{font-size:.78rem;font-weight:600;color:var(--muted);}
+      .ncard-title{font-size:1.1rem;font-weight:600;line-height:1.35;letter-spacing:-.2px;}
+      .ncard-text{color:var(--muted);font-size:.93rem;line-height:1.55;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;}
+      .ncard .more{margin-top:auto;padding-top:4px;}
+      .ncard:hover .more{border-color:var(--gold);}
 
       .cols{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,5vw,64px);align-items:start;}
       @media(max-width:900px){.cols{grid-template-columns:1fr;}}
@@ -222,14 +226,17 @@
         const ups=(home.hero&&home.hero.updates)||[];
         if(!ups.length)$("#current").style.display="none";
         $("#ngrid").innerHTML=ups.map(u=>{
-          const ext=/^https?:/i.test(u.link||"");
-          const here=!u.link||/^blog\.html/.test(u.link);
-          const inner=`<span class="thumb"><img src="${esc(u.image)}" alt="" loading="lazy"></span>
-            <span class="body">${u.tag?`<span class="tag">${esc(u.tag)}</span>`:""}
+          const link=(u.id&&u.body)?"singleblog.html?news="+encodeURIComponent(u.id):(u.link||"");
+          const ext=/^https?:/i.test(link);
+          const here=!link||/^blog\.html/.test(link);
+          const label=!link?"":ext?"Visit the page":"Read more";
+          const inner=`<span class="thumb${u.imageFit==="contain"?" contain":""}"><img src="${esc(u.image)}" alt="" loading="lazy"></span>
+            <span class="body"><span class="nmeta">${u.tag?`<span class="tag">${esc(u.tag)}</span>`:""}${u.date?`<span class="ndate">${esc(u.date)}</span>`:""}</span>
               <span class="ncard-title">${esc(u.title)}</span>
-              <span class="ncard-text">${esc(u.text)}</span></span>`;
+              <span class="ncard-text">${esc(u.text)}</span>
+              ${label?`<span class="more">${label} ${ARROW}</span>`:""}</span>`;
           return here?`<div class="ncard">${inner}</div>`
-            :`<a class="ncard" href="${esc(u.link)}"${ext?' target="_blank" rel="noopener"':""}>${inner}</a>`;
+            :`<a class="ncard" href="${esc(link)}"${ext?' target="_blank" rel="noopener"':""}>${inner}</a>`;
         }).join("");
 
         // blog posts

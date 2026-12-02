@@ -10,21 +10,100 @@
         "title": "Launch91 features CMRG",
         "text": "Launch91, which covers deep-tech research and startups in India, profiles our work on multiphysics simulation of extreme events: impact, blast, shock waves and hypersonic flight, run on India's national supercomputers.",
         "image": "media/cmrg-showreel-poster.jpg",
-        "link": "https://launch91.com/deep-tech-research/multiphysics-simulation-iit/"
+        "link": "https://launch91.com/deep-tech-research/multiphysics-simulation-iit/",
+        "id": "launch91-feature",
+        "date": "30 November 2026",
+        "body": [
+          {
+            "heading": "",
+            "content": "Launch91, which covers deep-tech research and startups in India, has published a profile of our group in its Deep Tech Research section."
+          },
+          {
+            "heading": "What the article covers",
+            "content": "Some of the most important events in engineering last only microseconds: a projectile striking armour, a blast loading a structure, a hypersonic vehicle heating its own skin. In each of them shock waves, fluid flow, heat and structural response act on one another at once. The article describes how CMRG builds simulation capability for such events in-house and runs it on India's national supercomputers under the National Supercomputing Mission."
+          },
+          {
+            "heading": "Thank you",
+            "content": "Our thanks to the Launch91 team, and to the students, interns and collaborators whose work the article describes."
+          }
+        ],
+        "actions": [
+          {
+            "label": "Read the article on Launch91",
+            "href": "https://launch91.com/deep-tech-research/multiphysics-simulation-iit/"
+          },
+          {
+            "label": "Watch our showreel",
+            "href": "index.html#showreel"
+          }
+        ]
       },
       {
         "tag": "IOH 2027",
         "title": "Visit us at the Institute Open House 2027",
         "text": "Meet the group at IIT Madras Institute Open House, 2–4 January 2027, Department of Aerospace Engineering. Watch our simulations, see the posters, and ask our students anything.",
         "image": "images/lab/lab-01.jpg",
-        "link": "gallery.html"
+        "link": "gallery.html",
+        "id": "ioh-2027",
+        "date": "2–4 January 2027",
+        "body": [
+          {
+            "heading": "",
+            "content": "CMRG is taking part in the IIT Madras Institute Open House 2027, held with Shaastra from 2 to 4 January 2027. The Open House is open to the public, and most visitors are school students and their families."
+          },
+          {
+            "heading": "Where to find us",
+            "content": "Room 104, First Floor, Department of Aerospace Engineering, IIT Madras."
+          },
+          {
+            "heading": "What you will see",
+            "content": "Our narrated showreel, four posters written for visitors with no background in the subject, and simulations of jet engines, space-debris shields, folding origami wings and detonation engines. All of them run on software written by our team. Our students will be there to explain the work and answer your questions."
+          },
+          {
+            "heading": "How to visit",
+            "content": "Visitors register through Shaastra using the link below."
+          }
+        ],
+        "actions": [
+          {
+            "label": "Register for the Open House",
+            "href": "https://shaastra.org/open-house/register"
+          },
+          {
+            "label": "Watch the showreel",
+            "href": "index.html#showreel"
+          },
+          {
+            "label": "See the lab",
+            "href": "gallery.html"
+          }
+        ]
       },
       {
         "tag": "ICNMMF-6",
         "title": "Co-organizing ICNMMF-6 at IIT Madras",
         "text": "The 6th International Conference on Numerical Methods in Multiphase Flows — January 18-20, 2027, at IIT Madras. Join global experts in Chennai.",
         "image": "images/ICNMMF6_IITM.png",
-        "link": "https://ge.iitm.ac.in/icnmmf-6"
+        "link": "https://ge.iitm.ac.in/icnmmf-6",
+        "id": "icnmmf-6",
+        "date": "18–20 January 2027",
+        "body": [
+          {
+            "heading": "",
+            "content": "The 6th International Conference on Numerical Methods in Multiphase Flows (ICNMMF-6) will be held at IIT Madras, Chennai, from 18 to 20 January 2027. Our group is part of the organizing team."
+          },
+          {
+            "heading": "About the conference",
+            "content": "ICNMMF brings together researchers from around the world who develop and apply numerical methods for multiphase flows. Registration, the programme and submission details are on the conference website."
+          }
+        ],
+        "actions": [
+          {
+            "label": "Conference website",
+            "href": "https://ge.iitm.ac.in/icnmmf-6"
+          }
+        ],
+        "imageFit": "contain"
       }
     ],
     "eyebrow": "Department of Aerospace Engineering · IIT Madras",
