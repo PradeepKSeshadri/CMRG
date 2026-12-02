@@ -6,6 +6,13 @@
     "buttonLink": "ongoing.html",
     "updates": [
       {
+        "tag": "In the news",
+        "title": "Launch91 features CMRG",
+        "text": "Launch91, which covers deep-tech research and startups in India, profiles our work on multiphysics simulation of extreme events: impact, blast, shock waves and hypersonic flight, run on India's national supercomputers.",
+        "image": "media/cmrg-showreel-poster.jpg",
+        "link": "https://launch91.com/deep-tech-research/multiphysics-simulation-iit/"
+      },
+      {
         "tag": "IOH 2027",
         "title": "Visit us at the Institute Open House 2027",
         "text": "Meet the group at IIT Madras Institute Open House, 2–4 January 2027, Department of Aerospace Engineering. Watch our simulations, see the posters, and ask our students anything.",
