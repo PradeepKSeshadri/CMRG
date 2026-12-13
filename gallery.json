@@ -2,7 +2,7 @@
   "ribbontitle": "Gallery",
   "ribbondesc": "Simulations, geometry and posters from our group, and a look at life in the lab.",
   "site": "https://home.iitm.ac.in/pkseshadri",
-  "_rules": "Every item id is printed as a QR code on lab posters. Never rename or delete an id once printed; replace its content instead. Run tools/build_gallery.py after editing this file.",
+  "_rules": "Every item id is printed as a QR code on lab posters. Never rename or delete an id once printed; replace its content instead. Run tools/build_gallery.py after editing this file. Set \"featured\": true on one item per collection to show it full width at the top of its tab.",
   "collections": [
     {
       "id": "research",
@@ -190,7 +190,8 @@
       "hard": "Ignition depends on how the two shocks, the vortices they create and the chemistry overlap in time, so all three must be resolved together in three dimensions.",
       "credit": "",
       "links": [],
-      "review": true
+      "review": true,
+      "featured": true
     },
     {
       "id": "kj66-spool",
@@ -309,7 +310,8 @@
       "hard": "",
       "credit": "",
       "links": [],
-      "review": true
+      "review": true,
+      "featured": true
     },
     {
       "id": "ioh2027-poster-overview",

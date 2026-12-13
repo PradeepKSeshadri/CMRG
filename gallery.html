@@ -114,6 +114,7 @@
       <div class="gx-types" id="gx-types" aria-label="Type"></div>
     </div>
     <p class="gx-blurb" id="gx-blurb" hidden></p>
+    <div id="gx-feature"></div>
     <div id="gx-list"></div>
   </main>
 
@@ -219,18 +220,52 @@
 
     const colRank = (it) => data.collections.findIndex((c) => c.id === it.collection);
 
+    function feature(it) {
+      const isVid = it.media.endsWith(".mp4");
+      const still = it.poster || it.media;
+      const visual = isVid && it.loop !== false && !reduceMotion
+        ? `<video muted loop playsinline autoplay poster="${esc(still)}" src="${esc(it.media)}" aria-hidden="true"></video>`
+        : `<img src="${esc(still)}" alt="${esc(it.title)}">`;
+      const [y, m] = it.date.split("-");
+      const tags = (it.software || []).map((s) => `<span class="sw">${esc(s)}</span>`).join("");
+      return `<a class="gx-feature" href="g/${it.id}/">
+        <div class="gx-fmedia">${visual}</div>
+        <div class="gx-fbody">
+          <span class="gx-kicker">Featured</span>
+          <h2>${esc(it.title)}</h2>
+          ${it.caption ? `<p>${esc(it.caption)}</p>` : ""}
+          ${it.hard ? `<p class="hard"><b>What makes it hard</b>${esc(it.hard)}</p>` : ""}
+          <div class="gx-tags"><span class="when">${MONTHS[+m - 1]} ${y}</span>${tags}</div>
+          <span class="gx-more">Open &rarr;</span>
+        </div></a>`;
+    }
+
     function renderList() {
-      const items = data.items
+      let items = data.items
         .filter((it) => state.c === "all" || it.collection === state.c)
         .filter((it) => state.t === "all" || it.type === state.t)
         .sort((a, b) => b.date.slice(0, 4).localeCompare(a.date.slice(0, 4))
           || colRank(a) - colRank(b) || b.date.localeCompare(a.date));
-      const byYear = {};
-      items.forEach((it) => (byYear[it.date.slice(0, 4)] ||= []).push(it));
+      // featured: the tab's own pick; on "All", the first collection's pick
+      const pick = items.filter((it) => it.featured).sort((a, b) => colRank(a) - colRank(b))[0];
+      document.getElementById("gx-feature").innerHTML = pick ? feature(pick) : "";
+      if (pick) items = items.filter((it) => it !== pick);
+
+      const years = {};
+      items.forEach((it) => (years[it.date.slice(0, 4)] ||= []).push(it));
       const list = document.getElementById("gx-list");
-      list.innerHTML = Object.keys(byYear).sort().reverse().map((y) =>
-        `<section class="gx-year"><h2>${y}</h2><div class="gx-grid">${byYear[y].map(card).join("")}</div></section>`
-      ).join("") || `<p class="gx-empty">Nothing here yet.</p>`;
+      list.innerHTML = Object.keys(years).sort().reverse().map((y) => {
+        const groups = [];
+        years[y].forEach((it) => {
+          const g = groups[groups.length - 1];
+          if (g && g.c === it.collection) g.items.push(it); else groups.push({ c: it.collection, items: [it] });
+        });
+        const grids = groups.map((g) => {
+          const three = g.items.every((it) => it.type === "poster") ? " three" : "";
+          return `<div class="gx-grid${three}">${g.items.map(card).join("")}</div>`;
+        }).join("");
+        return `<section class="gx-year"><h2>${y}</h2>${grids}</section>`;
+      }).join("") || (pick ? "" : `<p class="gx-empty">Nothing here yet.</p>`);
       if (io) list.querySelectorAll("video").forEach((v) => io.observe(v));
     }
 

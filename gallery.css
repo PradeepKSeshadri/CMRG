@@ -46,9 +46,43 @@
 
 .gx-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(380px, 100%), 1fr));
-  gap: 28px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px;
 }
+.gx-grid + .gx-grid { margin-top: 32px; }
+.gx-grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+
+/* featured item: full width, video beside its story */
+.gx-feature {
+  display: grid;
+  grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+  margin: 26px 0 6px;
+  background: #0b1220;
+  color: #fff;
+  border-radius: 18px;
+  overflow: hidden;
+  text-decoration: none;
+  transition: box-shadow 0.2s ease;
+}
+.gx-feature:hover { box-shadow: 0 14px 34px rgba(1, 33, 73, 0.25); }
+.gx-feature:focus-visible { outline: 3px solid #facc15; outline-offset: 3px; }
+.gx-fmedia { position: relative; aspect-ratio: 16 / 9; background: #0b1220; }
+.gx-fmedia video, .gx-fmedia img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.gx-fbody { padding: 28px 30px; display: flex; flex-direction: column; gap: 12px; background: #012149; }
+.gx-kicker { color: #facc15; font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; }
+.gx-fbody h2 {
+  font-family: "League Spartan", system-ui, sans-serif;
+  font-weight: 300;
+  font-size: clamp(1.5rem, 2.4vw, 2.1rem);
+  line-height: 1.15;
+  margin: 0;
+  color: #fff;
+}
+.gx-fbody p { margin: 0; line-height: 1.55; color: rgba(255, 255, 255, 0.88); }
+.gx-fbody p.hard { font-size: 0.92rem; border-left: 3px solid #facc15; padding-left: 12px; color: rgba(255, 255, 255, 0.8); }
+.gx-fbody p.hard b { display: block; font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: #facc15; margin-bottom: 2px; }
+.gx-fbody .gx-tags .when { color: rgba(255, 255, 255, 0.7); }
+.gx-more { margin-top: auto; color: #facc15; font-weight: 600; }
 
 .gx-card {
   min-width: 0;
@@ -104,7 +138,7 @@
   line-height: 1.5;
   color: #5a6b83;
   display: -webkit-box;
-  -webkit-line-clamp: 3;
+  -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
@@ -114,7 +148,13 @@
 
 .gx-empty { color: #5a6b83; margin-top: 30px; }
 
-@media (max-width: 640px) {
-  .gx-bar { flex-direction: column; align-items: flex-start; }
-  .gx-grid { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+@media (max-width: 980px) {
+  .gx-feature { grid-template-columns: minmax(0, 1fr); }
+  .gx-grid.three { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+@media (max-width: 700px) {
+  .gx-bar { flex-direction: column; align-items: flex-start; }
+  .gx-grid, .gx-grid.three { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .gx-fbody { padding: 20px; }
+}
+.gx-fbody .gx-tags .sw { color: #0f1729; }
