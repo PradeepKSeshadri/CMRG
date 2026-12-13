@@ -1,42 +1,236 @@
 {
   "ribbontitle": "Gallery",
-  "ribbondesc": "Life in the lab, and the posters we take to open houses and conferences.",
-  "images": [
+  "ribbondesc": "Simulations, geometry and posters from our group, and a look at life in the lab.",
+  "site": "https://home.iitm.ac.in/pkseshadri",
+  "_rules": "Every item id is printed as a QR code on lab posters. Never rename or delete an id once printed; replace its content instead. Run tools/build_gallery.py after editing this file.",
+  "collections": [
+    { "id": "research", "label": "Research" },
+    { "id": "ioh-2027", "label": "Open House 2027", "blurb": "IIT Madras Institute Open House, 2-4 January 2027: our public posters and showreel." },
+    { "id": "lab", "label": "Lab life" }
+  ],
+  "items": [
     {
-      "src": "images/lab/lab-01.jpg",
-      "caption": "Writing and testing our own solver"
+      "id": "kj66-turbojet",
+      "type": "video", "collection": "research", "date": "2026-11",
+      "title": "A complete micro-turbojet, spinning up",
+      "media": "media/jet-engine.mp4", "poster": "media/jet-engine.jpg",
+      "software": ["YALI", "PyAMorph"],
+      "caption": "The flow through a whole KJ-66 model jet engine, with its compressor and turbine rotating, on a grid of 55 million cells.",
+      "hard": "The rotating blades, the combustor and the nozzle all sit in one simulation, so the geometry moves through a fixed grid.",
+      "credit": "", "links": [], "review": true
     },
     {
-      "src": "images/lab/lab-02.jpg",
-      "caption": "Shock–particle simulations on screen"
+      "id": "rde-2d",
+      "type": "video", "collection": "research", "date": "2026-10",
+      "title": "A rotating detonation engine",
+      "media": "media/rde.mp4", "poster": "media/rde.jpg",
+      "software": ["YALI"],
+      "caption": "A detonation wave racing around the channel of a rotating detonation engine, a compact rocket and gas-turbine combustor that burns fuel in a supersonic combustion wave instead of a flame.",
+      "hard": "The detonation front is thinner than a millimetre and travels at about two kilometres per second, so the chemistry and the shock must be resolved together.",
+      "credit": "", "links": [], "review": true
     },
     {
-      "src": "images/lab/lab-03.jpg",
-      "caption": "Working through a simulation together"
+      "id": "rde-3d",
+      "type": "video", "collection": "research", "date": "2026-10",
+      "title": "The same engine in three dimensions",
+      "media": "media/gallery/rde-3d.mp4", "poster": "media/gallery/rde-3d.jpg",
+      "software": ["YALI"],
+      "caption": "A three-dimensional rotating detonation engine. The colours show the gas temperature; the dark blue surface is the detonation front and the light blue one is the oblique shock that trails behind it.",
+      "hard": "In three dimensions the cost of resolving the thin reacting front grows by orders of magnitude, which needs GPUs and adaptive refinement.",
+      "credit": "", "links": [], "review": true
     },
     {
-      "src": "images/lab/lab-04.jpg",
-      "caption": "Everyday work at the lab"
+      "id": "detonation-cells",
+      "type": "video", "collection": "research", "date": "2026-10",
+      "title": "The cellular structure of a detonation",
+      "media": "media/gallery/detonation-cells.mp4", "poster": "media/gallery/detonation-cells.jpg",
+      "software": ["YALI"],
+      "caption": "A detonation front is not flat: transverse shock waves sweep across it and leave a fish-scale pattern of cells behind.",
+      "hard": "The cells come out of the simulation only when the grid resolves the reaction zone and the scheme adds little numerical damping.",
+      "credit": "", "links": [], "review": true
     },
     {
-      "src": "images/lab/lab-05.jpg",
-      "caption": "Problem-solving, one step at a time"
+      "id": "scramjet-shock-train",
+      "type": "video", "collection": "research", "date": "2026-11",
+      "title": "A shock train inside a scramjet",
+      "media": "media/scramjet.mp4", "poster": "media/scramjet.jpg",
+      "software": ["YALI"],
+      "caption": "Shock waves reflecting down the isolator of a scramjet, the air-breathing engine of hypersonic flight.",
+      "hard": "The shocks interact with thin boundary layers on the walls, which can separate and move the whole shock train.",
+      "credit": "", "links": [], "review": true
     },
     {
-      "src": "images/lab/lab-06.jpg",
-      "caption": "Checking results against theory"
+      "id": "panel-flutter",
+      "type": "video", "collection": "research", "date": "2026-07",
+      "title": "A panel fluttering in supersonic flow",
+      "media": "media/gallery/panel-flutter.mp4", "poster": "media/gallery/panel-flutter.jpg",
+      "software": ["Ember"],
+      "caption": "A thin flexible panel, shown in red, in a supersonic stream. The grey shading is a numerical schlieren image that shows the shock waves the bending panel sends into the flow.",
+      "hard": "The flow and the panel push on each other every time step, and the coupling must not add or remove energy, or the flutter grows or dies for the wrong reason.",
+      "credit": "", "links": [], "review": true
     },
     {
-      "src": "images/lab/poster-overview.jpg",
-      "caption": "IOH 2027 poster — group overview"
+      "id": "debris-shield",
+      "type": "video", "collection": "research", "date": "2026-10",
+      "title": "Space debris meets a bumper shield",
+      "media": "media/debris-shield.mp4", "poster": "media/debris-shield.jpg",
+      "software": ["YALI"],
+      "caption": "A pellet hits a thin bumper plate at several kilometres per second and breaks into a spray of fragments that spreads out before reaching the spacecraft wall.",
+      "hard": "Metal melts, fractures and flows like a fluid at these speeds, so the material model has to cover solid, damaged and molten states.",
+      "credit": "", "links": [], "review": true
     },
     {
-      "src": "images/lab/poster-pyamorph.jpg",
-      "caption": "IOH 2027 poster — PyAMorph"
+      "id": "kresling-blast",
+      "type": "video", "collection": "research", "date": "2026-10",
+      "title": "An origami cell under blast",
+      "media": "media/origami-blast.mp4", "poster": "media/origami-blast.jpg",
+      "software": ["YALI", "PyAMorph"],
+      "caption": "A folded Kresling origami cell loaded by a blast wave. The folds let the cell collapse and twist, which absorbs part of the blast.",
+      "hard": "The blast wave and the folding structure are solved together, and the thin folded walls must stay sharp on the grid.",
+      "credit": "", "links": [], "review": true
     },
     {
-      "src": "images/lab/poster-solver.jpg",
-      "caption": "IOH 2027 poster — the solver"
-    }
+      "id": "origami-wing",
+      "type": "video", "collection": "research", "date": "2026-11",
+      "title": "An origami wing that snaps in the wind",
+      "media": "media/origami-wing.mp4", "poster": "media/origami-wing.jpg",
+      "software": ["YALI"],
+      "caption": "A bistable folding wing that snaps between two shapes as the air loads it.",
+      "hard": "The snap is fast and large, and the air and the wing both change each other's motion while it happens.",
+      "credit": "", "links": [], "review": true
+    },
+    {
+      "id": "insect-wing-vortex",
+      "type": "video", "collection": "research", "date": "2026-10",
+      "title": "The vortex that keeps an insect in the air",
+      "media": "media/gallery/insect-wing-lev.mp4", "poster": "media/gallery/insect-wing-lev.jpg",
+      "software": ["YALI", "PyAMorph"],
+      "caption": "The flapping forewing of a dragonfly (Aeshna juncea). The coloured surfaces are vortices; the large one on the wing's leading edge is what gives insects far more lift than a fixed wing could.",
+      "hard": "The wing geometry comes from a real insect, and the wing moves through the grid on every step of a flapping cycle.",
+      "credit": "", "links": [], "review": true
+    },
+    {
+      "id": "pyamorph-spinodoid",
+      "type": "image", "collection": "research", "date": "2026-08",
+      "title": "A spinodoid metamaterial",
+      "media": "media/gallery/pyamorph-spinodoid.mp4", "poster": "media/gallery/pyamorph-spinodoid.jpg",
+      "software": ["PyAMorph"],
+      "caption": "A sponge-like spinodoid structure generated by PyAMorph, our geometry software. Changing a few parameters makes it stiffer in one direction than another.",
+      "hard": "The geometry is described by a signed distance function, so a solver can use it directly without a surface mesh.",
+      "credit": "", "links": [], "review": true
+    },
+    {
+      "id": "pyamorph-gyroid",
+      "type": "image", "collection": "research", "date": "2026-08",
+      "title": "A gyroid lattice",
+      "media": "media/gallery/pyamorph-gyroid.mp4", "poster": "media/gallery/pyamorph-gyroid.jpg",
+      "software": ["PyAMorph"],
+      "caption": "A gyroid, a smooth triply periodic surface used in light, strong lattices and heat exchangers.",
+      "hard": "Lattices like this have thin walls that must stay resolved when the structure is loaded by shocks or impacts.",
+      "credit": "", "links": [], "review": true
+    },
+    {
+      "id": "pyamorph-nacre",
+      "type": "image", "collection": "research", "date": "2026-08",
+      "title": "A brick-and-mortar structure inspired by nacre",
+      "media": "media/gallery/pyamorph-nacre.mp4", "poster": "media/gallery/pyamorph-nacre.jpg",
+      "software": ["PyAMorph"],
+      "caption": "Mother-of-pearl is tough because hard tablets are stacked like bricks with a soft layer between them. PyAMorph builds the same arrangement for impact studies.",
+      "hard": "The interfaces between tablets are where cracks turn and stop, so they must be represented exactly.",
+      "credit": "", "links": [], "review": true
+    },
+    {
+      "id": "pyamorph-woven-fabric",
+      "type": "image", "collection": "research", "date": "2026-08",
+      "title": "A woven fabric, yarn by yarn",
+      "media": "media/gallery/pyamorph-woven-fabric.mp4", "poster": "media/gallery/pyamorph-woven-fabric.jpg",
+      "software": ["PyAMorph"],
+      "caption": "A woven fabric built yarn by yarn, the starting point for simulating protective textiles and composites.",
+      "hard": "Yarns touch and cross each other, and every contact has to be clean for the solver to see separate yarns.",
+      "credit": "", "links": [], "review": true
+    },
+    {
+      "id": "pyamorph-crew-module",
+      "type": "image", "collection": "research", "date": "2026-08",
+      "title": "A crew module under its parachutes",
+      "media": "media/gallery/pyamorph-crew-module.mp4", "poster": "media/gallery/pyamorph-crew-module.jpg",
+      "software": ["PyAMorph"],
+      "caption": "A crew module hanging under two parachutes, built from simple shapes for a descent simulation.",
+      "hard": "The parachute canopies are thin, porous and flexible, which is one of the hardest cases for a flow solver.",
+      "credit": "", "links": [], "review": true
+    },
+    {
+      "id": "ioh2027-showreel",
+      "type": "video", "loop": false, "collection": "ioh-2027", "date": "2026-11",
+      "title": "Open House 2027 showreel",
+      "media": "media/cmrg-showreel.mp4", "poster": "media/cmrg-showreel-poster.jpg",
+      "software": [],
+      "caption": "Our story for Open House visitors: why we simulate, why physics has to be coupled, what we apply it to, and the computers we run on.",
+      "hard": "",
+      "credit": "", "links": [], "review": true
+    },
+    {
+      "id": "ioh2027-poster-overview",
+      "type": "poster", "collection": "ioh-2027", "date": "2026-11",
+      "title": "Poster: A laboratory inside a computer",
+      "media": "images/gallery/ioh2027-poster1_overview.jpg",
+      "software": [],
+      "caption": "We test what is too fast, too hot, too small or too dangerous to test in real life.",
+      "hard": "", "credit": "", "links": [], "review": true
+    },
+    {
+      "id": "ioh2027-poster-flight",
+      "type": "poster", "collection": "ioh-2027", "date": "2026-11",
+      "title": "Poster: How things fly",
+      "media": "images/gallery/ioh2027-poster2_flight.jpg",
+      "software": [],
+      "caption": "Engines, wings and spacecraft, tested inside a computer before they are ever built.",
+      "hard": "", "credit": "", "links": [], "review": true
+    },
+    {
+      "id": "ioh2027-poster-protection",
+      "type": "poster", "collection": "ioh-2027", "date": "2026-11",
+      "title": "Poster: Keeping people and spacecraft safe",
+      "media": "images/gallery/ioh2027-poster3_protection.jpg",
+      "software": [],
+      "caption": "Shields, heat protection and smart materials, designed and tested in the computer.",
+      "hard": "", "credit": "", "links": [], "review": true
+    },
+    {
+      "id": "ioh2027-poster-how",
+      "type": "poster", "collection": "ioh-2027", "date": "2026-11",
+      "title": "Poster: From an idea to a simulation",
+      "media": "images/gallery/ioh2027-poster4_how.jpg",
+      "software": [],
+      "caption": "Our own software, India's supercomputers, and a team of curious students.",
+      "hard": "", "credit": "", "links": [], "review": true
+    },
+    {
+      "id": "ioh2027-poster-group",
+      "type": "poster", "collection": "ioh-2027", "date": "2026-11",
+      "title": "Student poster: the group",
+      "media": "images/lab/poster-overview.jpg",
+      "software": [], "caption": "A student poster giving an overview of the group.", "hard": "", "credit": "", "links": [], "review": true
+    },
+    {
+      "id": "ioh2027-poster-pyamorph",
+      "type": "poster", "collection": "ioh-2027", "date": "2026-11",
+      "title": "Student poster: PyAMorph",
+      "media": "images/lab/poster-pyamorph.jpg",
+      "software": ["PyAMorph"], "caption": "A student poster on PyAMorph, our geometry software.", "hard": "", "credit": "", "links": [], "review": true
+    },
+    {
+      "id": "ioh2027-poster-solver",
+      "type": "poster", "collection": "ioh-2027", "date": "2026-11",
+      "title": "Student poster: the solver",
+      "media": "images/lab/poster-solver.jpg",
+      "software": ["YALI"], "caption": "A student poster on our solver.", "hard": "", "credit": "", "links": [], "review": true
+    },
+    { "id": "lab-01", "type": "image", "collection": "lab", "date": "2026-11", "title": "Writing and testing our own solver", "media": "images/lab/lab-01.jpg", "software": [], "caption": "", "hard": "", "credit": "", "links": [] },
+    { "id": "lab-02", "type": "image", "collection": "lab", "date": "2026-11", "title": "Shock-particle simulations on screen", "media": "images/lab/lab-02.jpg", "software": [], "caption": "", "hard": "", "credit": "", "links": [] },
+    { "id": "lab-03", "type": "image", "collection": "lab", "date": "2026-11", "title": "Working through a simulation together", "media": "images/lab/lab-03.jpg", "software": [], "caption": "", "hard": "", "credit": "", "links": [] },
+    { "id": "lab-04", "type": "image", "collection": "lab", "date": "2026-11", "title": "Everyday work at the lab", "media": "images/lab/lab-04.jpg", "software": [], "caption": "", "hard": "", "credit": "", "links": [] },
+    { "id": "lab-05", "type": "image", "collection": "lab", "date": "2026-11", "title": "Problem-solving, one step at a time", "media": "images/lab/lab-05.jpg", "software": [], "caption": "", "hard": "", "credit": "", "links": [] },
+    { "id": "lab-06", "type": "image", "collection": "lab", "date": "2026-11", "title": "Checking results against theory", "media": "images/lab/lab-06.jpg", "software": [], "caption": "", "hard": "", "credit": "", "links": [] }
   ]
 }

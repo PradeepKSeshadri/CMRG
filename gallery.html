@@ -108,17 +108,14 @@
     </div>
     <!-- Complete ribbon ends  -->
 
-  <main>
-    <!-- <div id="gallery" class="gallery"></div> -->
-    <div id="gallery" class="masonry"></div>
+  <main class="gx">
+    <div class="gx-bar">
+      <div class="gx-tabs" id="gx-cols" role="tablist" aria-label="Collections"></div>
+      <div class="gx-types" id="gx-types" aria-label="Type"></div>
+    </div>
+    <p class="gx-blurb" id="gx-blurb" hidden></p>
+    <div id="gx-list"></div>
   </main>
-
-  <!-- Lightbox Modal -->
-  <div id="lightbox" class="lightbox">
-    <span class="close">&times;</span>
-    <img class="lightbox-img" id="lightbox-img" alt="Expanded view"/>
-    <div id="caption" class="caption"></div>
-  </div>
 
   <!-- Complete footer starts  -->
     <footer class="footer">
@@ -166,54 +163,102 @@
     <!-- loading header ends  -->
     <!-- loading gallery starts  -->
   <script>
-    // Fetch gallery data from JSON
-fetch("gallery.json")
-  .then((res) => res.json())
-  .then((data) => {
-    const gallery = document.getElementById("gallery");
+  (function () {
+    const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+    const TYPES = [["all","All"],["video","Videos"],["image","Images"],["poster","Posters"]];
+    const esc = (t) => String(t || "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const params = new URLSearchParams(location.search);
+    let state = { c: params.get("c") || "all", t: params.get("t") || "all" };
+    let data;
 
-    
-          document.querySelector(".ribbon-title").textContent =
-            data.ribbontitle;
-          document.querySelector(".ribbon-desc").textContent =
-            data.ribbondesc;
-          
+    // play a muted clip only while it is on screen
+    const io = "IntersectionObserver" in window ? new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        const v = e.target;
+        if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); }
+        else v.pause();
+      });
+    }, { threshold: 0.5 }) : null;
 
-    data.images.forEach((img) => {
-      const div = document.createElement("div");
-      div.classList.add("gallery-item");
-      div.innerHTML = `
-        <img src="${img.src}" alt="${img.caption}" loading="lazy"/>
-      `;
-      div.addEventListener("click", () => openLightbox(img.src, img.caption));
-      gallery.appendChild(div);
+    function chip(label, on, attr, val) {
+      return `<button class="${on ? "on" : ""}" ${attr}="${val}" aria-pressed="${on}">${esc(label)}</button>`;
+    }
+
+    function renderBar() {
+      const cols = [{ id: "all", label: "All" }].concat(data.collections);
+      document.getElementById("gx-cols").innerHTML =
+        cols.map((c) => chip(c.label, state.c === c.id, "data-c", c.id)).join("");
+      document.getElementById("gx-types").innerHTML =
+        TYPES.map(([id, label]) => chip(label, state.t === id, "data-t", id)).join("");
+      const col = data.collections.find((c) => c.id === state.c);
+      const blurb = document.getElementById("gx-blurb");
+      blurb.hidden = !(col && col.blurb);
+      blurb.textContent = col && col.blurb ? col.blurb : "";
+    }
+
+    function card(it) {
+      const [y, m] = it.date.split("-");
+      const isVid = it.media.endsWith(".mp4");
+      const still = it.poster || it.media;
+      const cls = it.type === "poster" ? "gx-card poster" : "gx-card";
+      const visual = isVid && it.loop !== false && !reduceMotion
+        ? `<video muted loop playsinline preload="none" poster="${esc(still)}" data-src="${esc(it.media)}" aria-hidden="true"></video>`
+        : `<img src="${esc(still)}" alt="${esc(it.title)}" loading="lazy">`;
+      const badge = it.type === "video" ? `<span class="gx-badge">&#9654; Video</span>`
+                  : it.type === "poster" ? `<span class="gx-badge">Poster</span>` : "";
+      const tags = (it.software || []).map((s) => `<span class="sw">${esc(s)}</span>`).join("");
+      return `<a class="${cls}" href="g/${it.id}/">
+        <div class="gx-media">${visual}${badge}</div>
+        <div class="gx-body">
+          <h3>${esc(it.title)}</h3>
+          ${it.caption ? `<p>${esc(it.caption)}</p>` : ""}
+          <div class="gx-tags"><span class="when">${MONTHS[+m - 1]} ${y}</span>${tags}</div>
+        </div></a>`;
+    }
+
+    const colRank = (it) => data.collections.findIndex((c) => c.id === it.collection);
+
+    function renderList() {
+      const items = data.items
+        .filter((it) => state.c === "all" || it.collection === state.c)
+        .filter((it) => state.t === "all" || it.type === state.t)
+        .sort((a, b) => b.date.slice(0, 4).localeCompare(a.date.slice(0, 4))
+          || colRank(a) - colRank(b) || b.date.localeCompare(a.date));
+      const byYear = {};
+      items.forEach((it) => (byYear[it.date.slice(0, 4)] ||= []).push(it));
+      const list = document.getElementById("gx-list");
+      list.innerHTML = Object.keys(byYear).sort().reverse().map((y) =>
+        `<section class="gx-year"><h2>${y}</h2><div class="gx-grid">${byYear[y].map(card).join("")}</div></section>`
+      ).join("") || `<p class="gx-empty">Nothing here yet.</p>`;
+      if (io) list.querySelectorAll("video").forEach((v) => io.observe(v));
+    }
+
+    function update(push) {
+      renderBar(); renderList();
+      if (push) {
+        const q = new URLSearchParams();
+        if (state.c !== "all") q.set("c", state.c);
+        if (state.t !== "all") q.set("t", state.t);
+        history.replaceState(null, "", location.pathname + (q.toString() ? "?" + q : ""));
+      }
+    }
+
+    document.querySelector(".gx-bar").addEventListener("click", (e) => {
+      const b = e.target.closest("button"); if (!b) return;
+      if (b.dataset.c) state.c = b.dataset.c;
+      if (b.dataset.t) state.t = b.dataset.t;
+      update(true);
     });
-  })
-  .catch((err) => console.error("Error loading gallery:", err));
 
-// Lightbox functionality
-const lightbox = document.getElementById("lightbox");
-const lightboxImg = document.getElementById("lightbox-img");
-const caption = document.getElementById("caption");
-const closeBtn = document.querySelector(".close");
-
-function openLightbox(src, text) {
-  lightbox.style.display = "block";
-  lightboxImg.src = src;
-  caption.textContent = text;
-}
-
-closeBtn.onclick = () => {
-  lightbox.style.display = "none";
-};
-
-// Close when clicking outside
-lightbox.addEventListener("click", (e) => {
-  if (e.target === lightbox) {
-    lightbox.style.display = "none";
-  }
-});
-
+    fetch("gallery.json").then((r) => r.json()).then((d) => {
+      data = d;
+      document.querySelector(".ribbon-title").textContent = d.ribbontitle;
+      document.querySelector(".ribbon-desc").textContent = d.ribbondesc;
+      if (state.c !== "all" && !d.collections.some((c) => c.id === state.c)) state.c = "all";
+      update(false);
+    }).catch((err) => console.error("Error loading gallery:", err));
+  })();
   </script>
   <!-- loading gallery ends  -->
    <!-- loading footer starts  -->
