@@ -165,11 +165,12 @@
   <script>
   (function () {
     const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-    const TYPES = [["all","All"],["video","Videos"],["image","Images"],["poster","Posters"]];
+    const TYPES = [["video","Videos"],["image","Images"],["poster","Posters"],["all","All"]];
+    const HOME = "research";   // the tab the page opens on
     const esc = (t) => String(t || "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const params = new URLSearchParams(location.search);
-    let state = { c: params.get("c") || "all", t: params.get("t") || "all" };
+    let state = { c: params.get("c") || HOME, t: params.get("t") || "all" };
     let data;
 
     // play a muted clip only while it is on screen
@@ -186,7 +187,7 @@
     }
 
     function renderBar() {
-      const cols = [{ id: "all", label: "All" }].concat(data.collections);
+      const cols = data.collections.concat([{ id: "all", label: "All" }]);
       document.getElementById("gx-cols").innerHTML =
         cols.map((c) => chip(c.label, state.c === c.id, "data-c", c.id)).join("");
       document.getElementById("gx-types").innerHTML =
@@ -204,9 +205,8 @@
       const cls = it.type === "poster" ? "gx-card poster" : "gx-card";
       const visual = isVid && it.loop !== false && !reduceMotion
         ? `<video muted loop playsinline preload="none" poster="${esc(still)}" data-src="${esc(it.media)}" aria-hidden="true"></video>`
-        : `<img src="${esc(still)}" alt="${esc(it.title)}" loading="lazy">`;
-      const badge = it.type === "video" ? `<span class="gx-badge">&#9654; Video</span>`
-                  : it.type === "poster" ? `<span class="gx-badge">Poster</span>` : "";
+        : `<img src="${esc(still)}" alt="${esc(it.title)}" loading="lazy"${it.collection === "lab" ? ' class="cover"' : ""}>`;
+      const badge = it.type === "poster" ? `<span class="gx-badge">Poster</span>` : "";
       const tags = (it.software || []).map((s) => `<span class="sw">${esc(s)}</span>`).join("");
       return `<a class="${cls}" href="g/${it.id}/">
         <div class="gx-media">${visual}${badge}</div>
@@ -238,7 +238,7 @@
       renderBar(); renderList();
       if (push) {
         const q = new URLSearchParams();
-        if (state.c !== "all") q.set("c", state.c);
+        if (state.c !== HOME) q.set("c", state.c);
         if (state.t !== "all") q.set("t", state.t);
         history.replaceState(null, "", location.pathname + (q.toString() ? "?" + q : ""));
       }
@@ -255,7 +255,7 @@
       data = d;
       document.querySelector(".ribbon-title").textContent = d.ribbontitle;
       document.querySelector(".ribbon-desc").textContent = d.ribbondesc;
-      if (state.c !== "all" && !d.collections.some((c) => c.id === state.c)) state.c = "all";
+      if (state.c !== "all" && !d.collections.some((c) => c.id === state.c)) state.c = HOME;
       update(false);
     }).catch((err) => console.error("Error loading gallery:", err));
   })();
