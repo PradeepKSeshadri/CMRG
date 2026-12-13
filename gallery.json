@@ -60,16 +60,6 @@
       "credit": "", "links": [], "review": true
     },
     {
-      "id": "panel-flutter",
-      "type": "video", "collection": "research", "date": "2026-07",
-      "title": "A panel fluttering in supersonic flow",
-      "media": "media/gallery/panel-flutter.mp4", "poster": "media/gallery/panel-flutter.jpg",
-      "software": ["Ember"],
-      "caption": "A thin flexible panel, shown in red, in a supersonic stream. The grey shading is a numerical schlieren image that shows the shock waves the bending panel sends into the flow.",
-      "hard": "The flow and the panel push on each other every time step, and the coupling must not add or remove energy, or the flutter grows or dies for the wrong reason.",
-      "credit": "", "links": [], "review": true
-    },
-    {
       "id": "debris-shield",
       "type": "video", "collection": "research", "date": "2026-10",
       "title": "Space debris meets a bumper shield",
