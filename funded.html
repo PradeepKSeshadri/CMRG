@@ -131,7 +131,12 @@
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
     />
-  </head>
+    <style>
+    .proj-badge { display: inline-block; margin: 4px 0 10px; padding: 4px 12px; border-radius: 999px;
+      background: #fffbea; border: 1px solid #facc15; color: #012149; font-size: 0.85rem; font-weight: 600; }
+    .proj-summary { line-height: 1.65; margin: 12px 0 0; }
+  </style>
+</head>
   <body>
     <!--Complete Header Starts-->
     <header>
@@ -304,6 +309,7 @@
 
           card.innerHTML = `
         <h1>${p.projectCode}</h1>
+        ${p.badge ? `<div class="proj-badge">${p.badge}</div>` : ""}
         <div class="title">${p.title}</div>
         ${
           p.duration
@@ -313,6 +319,11 @@
         ${
           p.funding
             ? `<div class="meta"><strong>Funding:</strong> ${p.funding}</div>`
+            : ""
+        }
+        ${
+          p.allocation
+            ? `<div class="meta"><strong>Allocation:</strong> ${p.allocation}</div>`
             : ""
         }
         ${
@@ -342,6 +353,20 @@
             ? `<div class="section"><div class="section-title">My Contributions</div><ul>${p.contributions
                 .map((point) => `<li>${point}</li>`)
                 .join("")}</ul></div>`
+            : ""
+        }
+        ${
+          p.summary
+            ? p.summary.map((t) => `<p class="proj-summary">${t}</p>`).join("")
+            : ""
+        }
+        ${
+          p.sections
+            ? p.sections
+                .map((sec) => `<div class="section"><div class="section-title">${sec.title}</div><ul>${sec.items
+                  .map((point) => `<li>${point}</li>`)
+                  .join("")}</ul></div>`)
+                .join("")
             : ""
         }
         ${p.notes ? `<div class="note-box">${p.notes}</div>` : ""}

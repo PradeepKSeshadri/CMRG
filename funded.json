@@ -3,13 +3,43 @@
   "ribbondesc": "Advancing the frontiers of computational multiphysics through innovative research and cutting-edge numerical methods.",
   "Ongoing Sponsored Research": [
     {
-      "projectCode": "Coming Soon",
-      "title": "Our young research group is actively developing proposals in energetic materials, HPC solver development and shock-induced aerobreakup and combustion. We are building a strong foundation for future projects and welcome enthusiastic students, collaborators, and partners to engage with us as we grow."
+      "projectCode": "NSM · PARAM Rudra 20 PF",
+      "badge": "Our group's first sponsored project",
+      "title": "Interface-aware load balancing for adaptive multiphysics simulation of shock- and detonation-driven dispersed clouds on GPUs and CPUs",
+      "duration": "3 months, from December 2026",
+      "allocation": "About 4 million compute hours on CPUs and GPUs",
+      "source": "National Supercomputing Mission (NSM), Government of India, through C-DAC: PARAM Rudra 20 PF, second call for proposals",
+      "leadInvestigator": "Dr. Pradeep Kumar Seshadri (IIT Madras)",
+      "summary": [
+        "PARAM Rudra is a 20-petaflop supercomputer of India's National Supercomputing Mission, run by C-DAC. Time on it is awarded through a national competitive call, and our proposal was selected for about 4 million CPU and GPU hours over three months. It is the first sponsored project of our group, and it runs our own solver, YALI, on hundreds of GPUs and thousands of CPU cores.",
+        "The problem: when a shock or detonation passes through a cloud of particles, droplets or bubbles, every object reflects and bends part of the wave, leaves a wake, and may move or deform. Engineering models of blast mitigation, fuel-spray breakup and explosive dispersal take their drag and heat-transfer laws from simulations that resolve every object. Those simulations need adaptive meshes and hundreds of GPUs, and most of their cost sits at the moving interfaces, so the processors that hold the cloud slow down the whole run."
+      ],
+      "sections": [
+        {
+          "title": "Proposed work",
+          "items": [
+            "Measure how much of each time step is interface work, and how unevenly it is spread, from a few GPUs to the full GPU partition and across thousands of CPU cores.",
+            "Build cost-weighted load balancing into YALI, measuring the cost of each block of the mesh while the run proceeds, so that cloud problems scale as well as the bulk solver.",
+            "Find how many resolved particles a shock-driven particle cloud needs before its averaged response stops depending on the size of the cloud.",
+            "Extend the study to droplet and bubble clouds, where the objects deform and break up.",
+            "Run reacting cases, in which shock waves initiate nitromethane inside gyroid lattice structures, to ask whether the release of energy can be controlled."
+          ]
+        },
+        {
+          "title": "Team",
+          "items": [
+            "Dr. Pradeep Kumar Seshadri (PI): solver development, GPU performance and load balancing.",
+            "Dr. SK Hossen Ali (postdoctoral researcher): droplet and bubble clouds.",
+            "Boaz Prem Raj (project staff): builds, scaling studies and job management on PARAM Rudra.",
+            "Adarsh Kumar Sah (M.Tech.): shock-driven particle clouds.",
+            "Punit Kumar Maharshi S (M.Tech.): reacting runs in nitromethane lattice structures."
+          ]
+        }
+      ]
     }
-
   ],
   "Past Sponsored Research": [
-        {
+    {
       "projectCode": "DOD/AFOSR (FA9550-19-1-0318)",
       "funding": "$7,500,000",
       "duration": "06/2019 ~ 05/2024",
