@@ -35,7 +35,36 @@
             "Punit Kumar Maharshi S (M.Tech.): reacting runs in nitromethane lattice structures."
           ]
         }
-      ]
+      ],
+      "progress": {
+        "updated": "13 December 2026",
+        "intro": "Our allocation began on 8 December 2026. In the first week we made our solver about twice as fast at every scale we measured, and compared it with MFC, an open-source exascale code whose simulation of more than 200 trillion grid points on over 43,000 GPUs was a finalist for the 2025 ACM Gordon Bell Prize. Every number below was measured on PARAM Rudra.",
+        "highlights": [
+          {
+            "value": "2.3×",
+            "text": "faster on 400 GPUs after one week: the same adaptive-mesh run went from 431 s to 190 s."
+          },
+          {
+            "value": "1.51×",
+            "text": "faster per GPU than MFC on 64 GPUs, on MFC's own benchmark and on the same machine."
+          },
+          {
+            "value": "80 %",
+            "text": "of the one-GPU speed kept on 216 GPUs, with 3.6 billion grid cells."
+          }
+        ],
+        "figures": [
+          {
+            "src": "images/rudra/time_to_solution.png",
+            "caption": "The same 3-D adaptive-mesh run on 8 and on 12 December, on 50 to 400 NVIDIA A100 GPUs. It became 2.0 to 2.3 times faster at every scale."
+          },
+          {
+            "src": "images/rudra/yali_vs_mfc.png",
+            "caption": "Our solver YALI and MFC on MFC's shock–droplet benchmark, with the same grid, scheme and time step on the same nodes. Higher is better."
+          }
+        ],
+        "table": "rudra_progress.json"
+      }
     }
   ],
   "Past Sponsored Research": [

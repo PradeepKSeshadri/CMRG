@@ -135,6 +135,27 @@
     .proj-badge { display: inline-block; margin: 4px 0 10px; padding: 4px 12px; border-radius: 999px;
       background: #fffbea; border: 1px solid #facc15; color: #012149; font-size: 0.85rem; font-weight: 600; }
     .proj-summary { line-height: 1.65; margin: 12px 0 0; }
+    .proj-tabs { display: flex; gap: 6px; margin: 16px 0 4px; border-bottom: 2px solid #e5e7eb; }
+    .proj-tab { background: none; border: none; padding: 8px 16px; font-size: 0.95rem; font-weight: 600;
+      color: #64748b; cursor: pointer; border-bottom: 3px solid transparent; margin-bottom: -2px; }
+    .proj-tab.active { color: #012149; border-bottom-color: #facc15; }
+    .proj-panel[hidden] { display: none; }
+    .prog-updated { color: #64748b; font-size: 0.85rem; margin: 12px 0 0; }
+    .prog-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 16px 0; }
+    .prog-stat { background: #012149; color: #fff; border-radius: 10px; padding: 16px 18px; }
+    .prog-stat .v { font-size: 2rem; font-weight: 700; color: #facc15; line-height: 1.1; }
+    .prog-stat .t { font-size: 0.9rem; line-height: 1.45; margin-top: 6px; }
+    .prog-figs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin: 18px 0; }
+    .prog-figs figure { margin: 0; background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; padding: 12px; }
+    .prog-figs img { width: 100%; height: auto; display: block; }
+    .prog-figs figcaption { font-size: 0.88rem; line-height: 1.5; color: #334155; margin-top: 8px; }
+    .prog-table-wrap { overflow-x: auto; margin: 8px 0; }
+    .prog-table { border-collapse: collapse; width: 100%; font-size: 0.88rem; }
+    .prog-table th { background: #012149; color: #fff; text-align: left; padding: 8px 10px; white-space: nowrap; }
+    .prog-table td { border-bottom: 1px solid #e5e7eb; padding: 8px 10px; vertical-align: top; line-height: 1.45; }
+    .prog-table td.num { white-space: nowrap; text-align: right; }
+    .prog-note { font-size: 0.85rem; color: #64748b; line-height: 1.5; }
+    @media (max-width: 800px) { .prog-stats, .prog-figs { grid-template-columns: 1fr; } }
   </style>
 </head>
   <body>
@@ -307,6 +328,7 @@
           const card = document.createElement("div");
           card.className = "card";
 
+          const prog = p.progress;
           card.innerHTML = `
         <h1>${p.projectCode}</h1>
         ${p.badge ? `<div class="proj-badge">${p.badge}</div>` : ""}
@@ -355,6 +377,10 @@
                 .join("")}</ul></div>`
             : ""
         }
+        ${prog ? `<div class="proj-tabs" role="tablist">
+            <button class="proj-tab active" role="tab" data-panel="overview">Overview</button>
+            <button class="proj-tab" role="tab" data-panel="progress">Progress</button></div>
+            <div class="proj-panel" data-name="overview">` : ""}
         ${
           p.summary
             ? p.summary.map((t) => `<p class="proj-summary">${t}</p>`).join("")
@@ -370,8 +396,38 @@
             : ""
         }
         ${p.notes ? `<div class="note-box">${p.notes}</div>` : ""}
+        ${prog ? `</div><div class="proj-panel" data-name="progress" hidden>
+            <p class="prog-updated">Updated ${prog.updated}</p>
+            <p class="proj-summary">${prog.intro}</p>
+            <div class="prog-stats">${prog.highlights.map((h) =>
+              `<div class="prog-stat"><div class="v">${h.value}</div><div class="t">${h.text}</div></div>`).join("")}</div>
+            <div class="prog-figs">${prog.figures.map((f) =>
+              `<figure><a href="${f.src}" target="_blank"><img src="${f.src}" alt="${f.caption}" loading="lazy"></a>
+               <figcaption>${f.caption}</figcaption></figure>`).join("")}</div>
+            <div class="section"><div class="section-title">Measured runs</div>
+              <div class="prog-table-wrap"><table class="prog-table"><thead><tr><th>Date</th><th>Problem</th>
+              <th>Size</th><th>GPUs</th><th>Run time</th><th>Speed per GPU</th><th>Result</th></tr></thead>
+              <tbody class="prog-rows"></tbody></table></div>
+              <p class="prog-note"></p></div></div>` : ""}
       `;
           container.appendChild(card);
+          if (prog) {
+            card.querySelectorAll(".proj-tab").forEach((b) => b.addEventListener("click", () => {
+              card.querySelectorAll(".proj-tab").forEach((x) => x.classList.toggle("active", x === b));
+              card.querySelectorAll(".proj-panel").forEach((x) => (x.hidden = x.dataset.name !== b.dataset.panel));
+            }));
+            if (location.hash === "#progress") card.querySelector('.proj-tab[data-panel="progress"]').click();
+            fetch(prog.table).then((r) => r.json()).then((t) => {
+              card.querySelector(".prog-note").textContent = t.about;
+              card.querySelector(".prog-rows").innerHTML = t.rows.map((r) => `<tr>
+                <td class="num">${r.when}</td>
+                <td>${r.problem}${r.layout ? `, ${r.layout}` : ""}</td>
+                <td>${r.size}</td><td class="num">${r.gpus}</td>
+                <td class="num">${r.run_time_s} s for ${r.steps} steps</td>
+                <td class="num">${r.speed} million cells/s</td>
+                <td>${[r.efficiency_vs_1_gpu ? `${r.efficiency_vs_1_gpu} of one-GPU speed` : "", r.comparison].filter(Boolean).join("; ")}</td></tr>`).join("");
+            });
+          }
         });
       }
     </script>

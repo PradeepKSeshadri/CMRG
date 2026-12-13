@@ -1,0 +1,75 @@
+{
+  "about": "Measured on PARAM Rudra (C-DAC Bengaluru) on NVIDIA A100 80 GB GPUs with our solver YALI. Speed is million grid-cell updates per second per GPU over a whole time step. MFC comparisons use MFC's own benchmark, built and run on the same nodes with the same grid, scheme and time step.",
+  "rows": [
+    {
+      "when": "8 Dec 2026",
+      "machine": "PARAM Rudra (C-DAC Bengaluru)",
+      "hardware": "NVIDIA A100 80 GB",
+      "problem": "3-D Richtmyer-Meshkov mixing with adaptive mesh refinement",
+      "size": "512³ base grid, 2 refinement levels (2048³ effective)",
+      "gpus": 400,
+      "layout": "",
+      "run_time_s": 431.4,
+      "steps": 300,
+      "speed": 4.3,
+      "efficiency_vs_1_gpu": "",
+      "comparison": "first measurement on Rudra"
+    },
+    {
+      "when": "10 Dec 2026",
+      "machine": "PARAM Rudra (C-DAC Bengaluru)",
+      "hardware": "NVIDIA A100 80 GB",
+      "problem": "Mach 2.4 shock hitting a water droplet (MFC's own 3-D benchmark)",
+      "size": "256³ cells per GPU (16.8 million cells)",
+      "gpus": 1,
+      "layout": "",
+      "run_time_s": 8.3,
+      "steps": 50,
+      "speed": 101.2,
+      "efficiency_vs_1_gpu": "",
+      "comparison": "1.10× faster per GPU than MFC, a Gordon Bell finalist code, on the same machine and case"
+    },
+    {
+      "when": "10 Dec 2026",
+      "machine": "PARAM Rudra (C-DAC Bengaluru)",
+      "hardware": "NVIDIA A100 80 GB",
+      "problem": "Mach 2.4 shock hitting a water droplet (MFC's own 3-D benchmark)",
+      "size": "256³ cells per GPU (3.62 billion cells)",
+      "gpus": 216,
+      "layout": "GPUs in a row",
+      "run_time_s": 10.4,
+      "steps": 50,
+      "speed": 81.0,
+      "efficiency_vs_1_gpu": "80 %",
+      "comparison": "largest run of this benchmark so far"
+    },
+    {
+      "when": "11 Dec 2026",
+      "machine": "PARAM Rudra (C-DAC Bengaluru)",
+      "hardware": "NVIDIA A100 80 GB",
+      "problem": "Mach 2.4 shock hitting a water droplet (MFC's own 3-D benchmark)",
+      "size": "256³ cells per GPU (1.07 billion cells)",
+      "gpus": 64,
+      "layout": "GPUs as a 4 × 4 × 4 cube",
+      "run_time_s": 11.5,
+      "steps": 50,
+      "speed": 73.2,
+      "efficiency_vs_1_gpu": "72 %",
+      "comparison": "1.51× faster per GPU than MFC, a Gordon Bell finalist code, on the same machine and case"
+    },
+    {
+      "when": "12 Dec 2026",
+      "machine": "PARAM Rudra (C-DAC Bengaluru)",
+      "hardware": "NVIDIA A100 80 GB",
+      "problem": "3-D Richtmyer-Meshkov mixing with adaptive mesh refinement",
+      "size": "512³ base grid, 2 refinement levels (2048³ effective)",
+      "gpus": 400,
+      "layout": "",
+      "run_time_s": 190.2,
+      "steps": 300,
+      "speed": 9.8,
+      "efficiency_vs_1_gpu": "",
+      "comparison": "2.3× faster than 8 Dec on 400 GPUs"
+    }
+  ]
+}
