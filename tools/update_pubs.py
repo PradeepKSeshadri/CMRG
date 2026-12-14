@@ -145,7 +145,7 @@ def main():
             title = (obj["card"]["card-heading"] if camp == "journal" else obj["title"])[:60]
             changed.append((camp, cur, new, title))
         if camp == "journal":
-            obj["card"]["citation"] = f"{new} citations"
+            obj["card"]["citation"] = f"{new} citation" + ("" if new == 1 else "s")
         else:
             obj["citations"] = new
 
@@ -155,7 +155,8 @@ def main():
             new_items.setdefault(p["camp"], []).append(p)
 
     scholar_meta.update({"total_citations": sc["total_citations"], "h_index": sc["h_index"],
-                         "i10_index": sc["i10_index"], "num_pubs": sc["num_pubs"]})
+                         "i10_index": sc["i10_index"], "num_pubs": sc["num_pubs"],
+                         "updated": __import__("datetime").date.today().isoformat()})
 
     # ---- report ----
     print(f"Citation updates: {len(changed)}")

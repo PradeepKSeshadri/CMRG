@@ -94,7 +94,7 @@
         "card-heading": "High-order Eulerian sharp interface numerical techniques for micro- to macro-scale simulation of shocked energetic materials",
         "author-name": "Okafor, C., Seshadri, P. K., Roy, S., & Udaykumar, H. S.",
         "year": "2026",
-        "citation": "1 citations",
+        "citation": "1 citation",
         "tags": [
           "High-order Accuracy",
           "Sharp Interface",
@@ -116,7 +116,7 @@
         "card-heading": "High-fidelity simulations of shock initiation of an energetic crystal–binder system due to flyer impact.",
         "author-name": "Roy, S., Seshadri, P. K., Okafor, C., Johnson, B. P., & Udaykumar, H. S.",
         "year": "2026",
-        "citation": "0 citations",
+        "citation": "1 citation",
         "tags": [
           "High-order Accuracy",
           "Mesoscale",
@@ -157,7 +157,7 @@
         "card-heading": "Physics-aware recurrent convolutional neural networks for modeling multiphase compressible flows.",
         "author-name": "Cheng, X., Nguyen, P. C., Seshadri, P. K., Verma, M., Gray, Z. J., Beerman, J. T., Udaykumar, H., & Baek, S. S.",
         "year": "2024",
-        "citation": "31 citations",
+        "citation": "33 citations",
         "tags": [
           "Physics-informed machine learning",
           "Physics-aware recurrent convolutional neural networks",
@@ -220,7 +220,7 @@
         "card-heading": "PARC: Physics-aware recurrent convolutional neural networks to assimilate meso scale reactive mechanics of energetic materials.",
         "author-name": "Nguyen, P. C. H., Nguyen, Y. T., Choi, J. B., Seshadri, P. K., Udaykumar, H. S., & Baek, S. S.",
         "year": "2023",
-        "citation": "54 citations",
+        "citation": "57 citations",
         "tags": [
           "Thermo-mechanical"
         ],
@@ -339,7 +339,7 @@
         "card-heading": "Meso-scale simulation of energetic materials. II. Establishing structure–property linkages using synthetic microstructures.",
         "author-name": "Seshadri, P. K., Nguyen, Y. T., Sen, O., & Udaykumar, H. S.",
         "year": "2022",
-        "citation": "14 citations",
+        "citation": "15 citations",
         "tags": [
           "Artificial intelligence",
           "Machine learning",
