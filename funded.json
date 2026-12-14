@@ -37,26 +37,26 @@
         }
       ],
       "progress": {
-        "updated": "13 December 2026",
-        "intro": "Our allocation began on 8 December 2026. In the first week we made our solver about twice as fast at every scale we measured, and compared it with MFC, an open-source exascale code whose simulation of more than 200 trillion grid points on over 43,000 GPUs was a finalist for the 2025 ACM Gordon Bell Prize. Every number below was measured on PARAM Rudra.",
+        "updated": "14 December 2026",
+        "intro": "Our allocation began on 8 December 2026. In the first six days we made our solver 3.6 to 4.9 times faster on the adaptive-mesh benchmark we first ran, and compared it with MFC, an open-source exascale code whose simulation of more than 200 trillion grid points on over 43,000 GPUs was a finalist for the 2025 ACM Gordon Bell Prize. Every number below was measured on PARAM Rudra.",
         "highlights": [
           {
-            "value": "2.3×",
-            "text": "faster on 400 GPUs after one week: the same adaptive-mesh run went from 431 s to 190 s."
+            "value": "3.6×",
+            "text": "faster on 200 GPUs after six days: the same adaptive-mesh run went from 693 s to 192 s."
           },
           {
-            "value": "1.51×",
-            "text": "faster per GPU than MFC on 64 GPUs, on MFC's own benchmark and on the same machine."
+            "value": "1.61×",
+            "text": "faster per GPU than MFC on 64 GPUs, on MFC's own benchmark, with both codes passing GPU memory directly to MPI."
           },
           {
-            "value": "80 %",
-            "text": "of the one-GPU speed kept on 216 GPUs, with 3.6 billion grid cells."
+            "value": "95 %",
+            "text": "of the one-GPU speed kept on 64 GPUs on MFC's benchmark, which is above MFC's own speed on a single GPU."
           }
         ],
         "figures": [
           {
             "src": "images/rudra/time_to_solution.png",
-            "caption": "The same 3-D adaptive-mesh run on 8 and on 12 December, on 50 to 400 NVIDIA A100 GPUs. It became 2.0 to 2.3 times faster at every scale."
+            "caption": "The same 3-D adaptive-mesh run on 8, 12 and 14 December, on 50 to 400 NVIDIA A100 GPUs. The run of 14 December is 3.6 to 4.9 times faster than that of 8 December."
           },
           {
             "src": "images/rudra/yali_vs_mfc.png",
