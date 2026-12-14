@@ -230,7 +230,7 @@
           const ext=/^https?:/i.test(link);
           const here=!link||/^blog\.html/.test(link);
           const label=!link?"":ext?"Visit the page":"Read more";
-          const inner=`<span class="thumb${u.imageFit==="contain"?" contain":""}"><img src="${esc(u.image)}" alt="" loading="lazy"></span>
+          const inner=`<span class="thumb${u.imageFit==="contain"?" contain":""}"><img src="${esc(Array.isArray(u.image)?u.image[0]:u.image)}" alt="" loading="lazy"></span>
             <span class="body"><span class="nmeta">${u.tag?`<span class="tag">${esc(u.tag)}</span>`:""}${u.date?`<span class="ndate">${esc(u.date)}</span>`:""}</span>
               <span class="ncard-title">${esc(u.title)}</span>
               <span class="ncard-text">${esc(u.text)}</span>

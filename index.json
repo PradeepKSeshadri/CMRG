@@ -6,6 +6,42 @@
     "buttonLink": "ongoing.html",
     "updates": [
       {
+        "tag": "Event",
+        "title": "IIT Madras at the TN Growth Conclave 2026",
+        "text": "Dr. Pradeep Kumar Seshadri took part as a Growth Catalyst in the Aerospace & Defence pavilion of the TN Growth Conclave 2026, organised by the United Economic Forum in Chennai, as part of the IIT Madras team.",
+        "image": [
+          "images/news/tn-growth-conclave-2026-1.jpg",
+          "images/news/tn-growth-conclave-2026-2.jpg"
+        ],
+        "link": "singleblog.html?news=tn-growth-conclave-2026",
+        "id": "tn-growth-conclave-2026",
+        "date": "8 December 2026",
+        "body": [
+          {
+            "heading": "",
+            "content": "The United Economic Forum held the TN Growth Conclave 2026 at the Chennai Trade Centre on 8 December 2026. Dr. Pradeep Kumar Seshadri joined the Aerospace &amp; Defence pavilion as a Growth Catalyst, as part of the IIT Madras team."
+          },
+          {
+            "heading": "How the pavilion worked",
+            "content": "The pavilion ran as a series of short, moderated conversations among industry leaders, MSMEs, startups, state agencies, investors and academia. Each conversation followed one stage of a design-thinking process and closed with an action card: a problem statement, a few concrete actions, an owner and one request to the Government of Tamil Nadu. Every participant had the chance to state sharply the challenges their industry faces, and where it needs the support of academia and of the State."
+          },
+          {
+            "heading": "What it means for academia",
+            "content": "For academics the conclave gave a big-picture view of Tamil Nadu's aerospace and defence growth, from the defence industrial corridor to the space economy and drones, and of where universities can contribute: research and development with industry, shared test and analysis capability, and the training of skilled manpower."
+          },
+          {
+            "heading": "Thank you",
+            "content": "Our thanks to the United Economic Forum for organising the conclave, and to our colleagues in the IIT Madras team. Being part of that team was a proud moment."
+          }
+        ],
+        "actions": [
+          {
+            "label": "See our research",
+            "href": "ongoing.html"
+          }
+        ]
+      },
+      {
         "tag": "In the news",
         "title": "Launch91 features CMRG",
         "text": "Launch91, which covers deep-tech research and startups in India, profiles our work on multiphysics simulation of extreme events: impact, blast, shock waves and hypersonic flight, run on India's national supercomputers.",

@@ -688,7 +688,7 @@
             a.href = newsHref(u);
             if (/^https?:/i.test(a.getAttribute("href"))) { a.target = "_blank"; a.rel = "noopener"; }
             a.innerHTML = `
-              <span class="thumb${u.imageFit === "contain" ? " contain" : ""}"><img src="${esc(u.image)}" alt="${esc(u.title)}" loading="lazy"></span>
+              <span class="thumb${u.imageFit === "contain" ? " contain" : ""}"><img src="${esc(Array.isArray(u.image)?u.image[0]:u.image)}" alt="${esc(u.title)}" loading="lazy"></span>
               <span class="body">
                 ${u.tag ? `<span class="tag">${esc(u.tag)}</span>` : ""}
                 <span class="ncard-title">${esc(u.title)}</span>
