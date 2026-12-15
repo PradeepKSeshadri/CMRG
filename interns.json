@@ -137,6 +137,30 @@
       ]
     },
     {
+      "title": "RSIC 2026 (school students)",
+      "period": "April – June 2026 · Research Science Initiative Chennai, PSBB with IIT Madras",
+      "link": "singleblog.html?news=rsic-2026",
+      "linkLabel": "Read about their project",
+      "unit": "students",
+      "interns": [
+        {
+          "name": "Srinithi B.G.",
+          "institution": "DAV Girls Senior Secondary School, Gopalapuram",
+          "topic": "Bio-inspired body armour"
+        },
+        {
+          "name": "Sai Rusheel Skanda M",
+          "institution": "Padma Seshadri Bala Bhavan Senior Secondary School, Nungambakkam",
+          "topic": "Bio-inspired body armour"
+        },
+        {
+          "name": "Irene Liza Sanju",
+          "institution": "Padma Seshadri Bala Bhavan Senior Secondary School, Nungambakkam",
+          "topic": "Bio-inspired body armour"
+        }
+      ]
+    },
+    {
       "title": "Winter 2025–26",
       "period": "November 2025 – June 2026",
       "interns": [

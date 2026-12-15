@@ -576,9 +576,9 @@
             return `
               <div class="session-head">
                 <h3 class="sub-title">${esc(s.title)}</h3>
-                <span class="pill">${s.interns.length} interns</span>
+                <span class="pill">${s.interns.length} ${esc(s.unit || "interns")}</span>
               </div>
-              <p class="sub-note">${esc(s.period || "")}</p>
+              <p class="sub-note">${esc(s.period || "")}${s.link ? ` · <a href="${esc(s.link)}" style="color:var(--primary-2,#012149);font-weight:600">${esc(s.linkLabel || "Read more")}</a>` : ""}</p>
               <div class="intern-grid">${s.interns.map((i) => `
                 <div class="intern-card">
                   <h3>${esc(i.name)}</h3>

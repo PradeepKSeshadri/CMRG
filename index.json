@@ -6,6 +6,51 @@
     "buttonLink": "ongoing.html",
     "updates": [
       {
+        "tag": "Outreach",
+        "title": "School students explore bio-inspired armour at CMRG",
+        "text": "Three school students spent the RSIC 2026 programme with the group, studying how materials in nature, from squid teeth to cuttlefish bone, can inspire lighter and tougher body armour.",
+        "image": "media/gallery/pyamorph-cuttlebone.jpg",
+        "link": "singleblog.html?news=rsic-2026",
+        "id": "rsic-2026",
+        "date": "April – June 2026",
+        "body": [
+          {
+            "heading": "",
+            "content": "The Research Science Initiative Chennai (RSIC) is a six-week research programme for school students, run by PSBB in collaboration with IIT Madras. In RSIC 2026 three students worked with the Computational Multiphysics Research Group on the bio-inspired design of body armour, mentored by Dr. Pradeep Kumar Seshadri."
+          },
+          {
+            "heading": "The team",
+            "content": "Srinithi B.G., DAV Girls Senior Secondary School, Gopalapuram.<br>Sai Rusheel Skanda M, Padma Seshadri Bala Bhavan Senior Secondary School, Nungambakkam.<br>Irene Liza Sanju, Padma Seshadri Bala Bhavan Senior Secondary School, Nungambakkam."
+          },
+          {
+            "heading": "What they studied",
+            "content": "Living things build remarkable materials from a few simple ingredients, such as proteins, sugars and minerals, by arranging them in clever layered structures. The students surveyed several of these: the teeth on a squid's sucker rings, which are tough, self-healing proteins; Banksia seed pods, which open on their own when heated; and the colour-making structures in insect wings and seashells. They then compared the six main ways nature arranges hard and soft material, from even mixtures to layers, columns, foams and lattices."
+          },
+          {
+            "heading": "The cuttlefish",
+            "content": "The centre of the project was the cuttlebone, the internal shell that lets a cuttlefish survive the high pressure of the deep sea. It is made mostly of brittle chalk and is more than ninety per cent empty space, yet it absorbs a great deal of energy before it breaks. The secret is its architecture: thin horizontal floors held apart by wavy walls, with neighbouring walls offset so that a crack cannot run straight through. The students followed how researchers have copied this design in 3D-printed lattices, and how such lattices could serve in body armour, car bumpers, aircraft parts and deep-sea vehicles. Our group builds the same architecture with PyAMorph, as the picture above shows."
+          },
+          {
+            "heading": "From nature to body armour",
+            "content": "The students closed with the physics of body armour: how layered and ceramic armours stop a bullet, the overlapping scales of the chiton, liquid armour, and how armour is designed with computer models, made by 3D printing and tested. They also visited laboratories at IIT Madras to see 3D-printed structures being made and tested."
+          },
+          {
+            "heading": "In their own words",
+            "content": "As part of the six-week Research Science Initiative Chennai (RSIC) 2026 program, conducted by PSBB in collaboration with IIT Madras, Srinithi B.G. (DAV Girls Senior Secondary School, Gopalapuram), Sai Rusheel Skanda M, and Irene Liza Sanju (PSBB Nungambakkam) worked under the guidance of Prof. Pradeep Kumar Seshadri from the Aerospace Engineering Department, IIT Madras.<br><br>Our project focused on Bio-Inspired Computational Design Optimization of Body Armor, where we explored how structures found in nature can inspire advanced protective materials and engineering designs. Through literature review and discussions with researchers, we gained exposure to bio-inspired materials, computational design principles, composite architectures, and additive manufacturing technologies. The project also helped us understand how these concepts can be applied to fields such as aerospace, automotive safety, and personal protection.<br><br>A highlight of the experience was visiting research laboratories and interacting with Prof. Prashant Rawat and his team, where we observed advanced 3D-printed structures and learned about their design, fabrication, and real-world applications.<br><br>The project provided valuable experience in scientific research, critical thinking, teamwork, and technical communication. More importantly, it offered us a firsthand glimpse into the research environment at IIT Madras and inspired us to explore future opportunities in science and engineering.<br><br>We sincerely thank Prof. Pradeep Kumar Seshadri for his guidance and mentorship, and Prof. Prashant Rawat and his team for sharing their expertise and making this learning experience both engaging and impactful."
+          }
+        ],
+        "actions": [
+          {
+            "label": "See the cuttlebone lattice in our gallery",
+            "href": "g/pyamorph-cuttlebone/"
+          },
+          {
+            "label": "Meet our interns",
+            "href": "about.html?tab=interns"
+          }
+        ]
+      },
+      {
         "tag": "Event",
         "title": "IIT Madras at the TN Growth Conclave 2026",
         "text": "Dr. Pradeep Kumar Seshadri took part as a Growth Catalyst in the Aerospace & Defence pavilion of the TN Growth Conclave 2026, organised by the United Economic Forum in Chennai, as part of the IIT Madras team.",
