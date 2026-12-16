@@ -1,8 +1,34 @@
 {
   "ribbon": {
-    "title": "Invited Talks"
+    "title": "Invited Talks",
+    "desc": "Talks, lectures and workshops, with slides and code where they are shared."
   },
   "items": [
+    {
+      "title": "FEA of Composites: Modelling Approach & Tools",
+      "venue": "Short-Term Course on Design & Development of Fiber Reinforced Polymer Composites, Department of Aerospace Engineering, IIT Madras, and ISAMPE Chennai Chapter, Chennai, India",
+      "date": "16 December 2026",
+      "year": "2026",
+      "summary": "The three-day course covered the theory, manufacture, testing and numerical simulation of fibre-reinforced polymer composites for engineers, scientists and students. On the modelling day, the talk followed a foam strike on a composite wing down to a plate model, showed what explicit finite elements predict and where ply damage starts to depend on the mesh, and brought meso-scale tools back into the FE model. In the afternoon hands-on session, participants built, checked and used the plate model with the open-source solver OpenCourant.",
+      "links": [
+        {
+          "label": "Lecture slides",
+          "kind": "slides",
+          "url": "https://github.com/pks-invited-talks/2026-12-iitm-composites-fea/releases/download/v1.0/Seshadri_FEA_of_Composites_Lecture_2026-12-16.pdf"
+        },
+        {
+          "label": "Hands-on slides",
+          "kind": "slides",
+          "url": "https://github.com/pks-invited-talks/2026-12-iitm-composites-fea/releases/download/v1.0/Seshadri_FEA_of_Composites_Handson_2026-12-16.pdf"
+        },
+        {
+          "label": "Hands-on code and set-up",
+          "kind": "code",
+          "url": "https://github.com/pks-invited-talks/2026-12-iitm-composites-fea"
+        }
+      ],
+      "note": "The slide animations play in Adobe Acrobat Reader or Foxit Reader. The repository README explains how to install the solver and run the notebook."
+    },
     {
       "title": "Physics-aware deep learning models for partial differential equations: A scientific machine learning approach in engineering materials",
       "venue": "Faculty Development Programme on AI-Driven Smart Systems for Industry 4.0 and Beyond, Centre of Excellence in Artificial Intelligence, Netaji Subhas University of Technology (NSUT), Delhi, and Electronics and ICT Academy, PDPM IIITDM Jabalpur (online)",
